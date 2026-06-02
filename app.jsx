@@ -265,7 +265,7 @@ function Topbar({ activeClusters, setActiveClusters, paused, setPaused, onHome, 
 }
 
 const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
-  "letter": "Z",
+  "letter": "X",
   "accent": "#f3f1ec"
 } /*EDITMODE-END*/;
 
