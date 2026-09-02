@@ -54,7 +54,7 @@ Nove firmas, entre 2023 e 2026, lançaram plataforma própria de IA, fecharam al
 Pesquisa, benchmark, modelagem e produção de material tiveram o custo marginal derrubado — por ferramentas que as próprias firmas construíram. É a primeira vez em cinco ondas tecnológicas (reengenharia, e-business, offshoring, cloud, digital) que a automação atinge **o artefato central do ofício**, e não apenas a infraestrutura ao redor dele.
 
 **❌ NÃO PROVADO — que a IA seja a causa da desaceleração, das demissões e da mudança de preço.**
-Todas essas variáveis têm causas concorrentes documentadas que esta pesquisa não consegue isolar: juros altos e colapso de M&A/deal advisory, ressaca da contratação excessiva de 2021–22, e choques idiossincráticos grandes por firma — a suspensão regulatória da PwC na China e a exposição da Accenture aos cortes de contratos federais americanos. **E os dados não correlacionam:** entre as nove firmas, intensidade declarada de IA e crescimento de receita não guardam relação visível (seção 3).
+Todas essas variáveis têm causas concorrentes documentadas que esta pesquisa não consegue isolar: juros altos e colapso de M&A/deal advisory, ressaca da contratação excessiva de 2021–22, e choques idiossincráticos grandes por firma — a suspensão regulatória da PwC na China e a exposição da Accenture aos cortes de contratos federais americanos. **E há um fato incômodo para qualquer tese causal:** as duas firmas que menos cresceram são exatamente as duas com choques documentados não relacionados a IA, e a firma com o maior compromisso comercial declarado com a OpenAI é a última da lista (seção 3).
 
 **⛔ EXPLICITAMENTE AUSENTE — evidência de substituição na ponta do cliente.**
 Não há caso público relevante de contrato cancelado porque o cliente resolveu o problema sozinho com IA. **A pressão documentada vem de dentro** — da produtividade interna que tornou a hora faturável um proxy indefensável — **não de fora.**
@@ -149,18 +149,27 @@ A coluna mais útil para quem vai acompanhar isso nos próximos 12 meses:
 
 Esta é a seção que a maior parte do material sobre o tema não faz.
 
-Se o reposicionamento em IA explicasse o desempenho das firmas, deveria haver relação entre **intensidade declarada de IA** e **crescimento de receita**. Os próprios dados da tabela 360 permitem o teste:
+A tentação é montar uma tabela de "intensidade de IA × crescimento" e declarar correlação ou ausência dela. **Não dá — e é importante dizer por quê:** cada firma define sua própria métrica de IA (receita, investimento, número de agentes, pessoas requalificadas), e nenhuma é comparável com a das outras. **Qualquer ranking de "intensidade de IA" é arbitrário, e um ranking arbitrário produz a correlação que o autor quiser.**
 
-| Firma | Intensidade declarada de IA | Crescimento reportado |
-|---|---|---|
-| BCG | IA + tech > 40% da receita | **+7,0%** |
-| KPMG | Plataforma única; investimento "multibilionário" | **+5,1%** |
-| Deloitte | Zora AI + maior deployment da Anthropic | **+4,8%** |
-| EY | >US$ 1 bi/ano; ⚠︎ receita de IA +30% | **+4,0%** |
-| Accenture | GenAI triplicou para US$ 2,7 bi | **+3%** (Q3 FY26, **bookings −2%**) |
-| PwC | 1º revendedor da OpenAI; US$ 1 bi investido | **+2,7%** |
+O que os dados **permitem** afirmar é mais modesto e mais robusto. Crescimento de receita, padronizado em moeda local:
 
-**Não há relação.** A dispersão inteira (2,7% a 7%) cabe confortavelmente na variação cíclica normal entre Big Four e MBB em qualquer ano dos últimos quinze. E o caso mais desconfortável para a tese: **a PwC é, por vários critérios, a firma comercialmente mais agressiva com a OpenAI — e é a que menos cresceu.**
+| Firma | Crescimento | Compromisso de IA mais visível | Choque documentado não relacionado a IA |
+|---|---|---|---|
+| **BCG** | **+7,0%** | IA + tech > 40% da receita | — |
+| **KPMG** | **+5,1%** | Workbench; investimento "multibilionário" | — |
+| **Deloitte** | **+4,8%** | Zora AI; maior deployment da Anthropic | — |
+| **EY** | **+4,0%** | >US$ 1 bi/ano; EY.ai | — |
+| **Accenture** | **+3,0%** *(Q3 FY26)* | Maior receita absoluta de GenAI: US$ 2,7 bi | **⚑ Cortes de contratos federais nos EUA** (8% da receita global exposta) |
+| **PwC** | **+2,7%** | 1ª revendedora e maior cliente corporativa da OpenAI | **⚑ Suspensão regulatória na China** (Evergrande) |
+
+**Três observações que qualquer tese causal precisa explicar antes de seguir adiante:**
+
+1. **As duas firmas que menos cresceram são exatamente as duas com choques não relacionados a IA bem documentados.** Não é coincidência que se possa ignorar — é a explicação mais simples disponível, e ela não envolve inteligência artificial.
+2. **A firma com o maior compromisso comercial declarado com a OpenAI é a última da lista.** A PwC foi a primeira revendedora do ChatGPT Enterprise e a maior cliente corporativa da empresa. Se proximidade com a fronteira produzisse crescimento, ela não estaria em último.
+3. **A firma que mais cresceu é a que reporta seu número de IA de forma mais ambígua.** A BCG cresceu 7% — e é justamente onde o "25%" tem duas leituras incompatíveis (§0).
+
+**Conclusão do teste:**
+> Com os dados públicos disponíveis, **não é possível atribuir à IA a desaceleração, as demissões ou o congelamento salarial** — nem sustentar o contrário. O que é possível afirmar é que **existem explicações alternativas grandes, documentadas e não descontadas**, e que as firmas **narram** essas decisões como consequência da IA. Este documento trata a narrativa como narrativa.
 
 ### As causas concorrentes que estavam faltando
 
@@ -169,9 +178,6 @@ Duas delas são grandes, públicas, documentadas — e explicam boa parte do que
 **PwC — a suspensão na China.** Em setembro de 2024, autoridades chinesas impuseram **suspensão de seis meses** à PwC Zhong Tian e multa de **441 milhões de yuans (~US$ 62 milhões)** por conclusões falsas nos relatórios de auditoria da Evergrande e "defeitos sérios" nos procedimentos. As receitas da Evergrande haviam sido superavaliadas em ~564 bilhões de yuans (~US$ 83 bi) em dois anos. Clientes migraram — o Bank of China trocou para a EY —, e houve perda de postos e cortes de salário na operação chinesa. Em abril de 2026, reguladores de Hong Kong multaram a PwC em mais **US$ 166 milhões** pelo mesmo caso. **Atribuir a desaceleração da PwC à IA sem mencionar a China é erro de atribuição causal.**
 
 **Accenture — os cortes federais americanos.** A Accenture Federal Services representava **8% da receita global** no FY2024 e 16% da receita das Américas. Em março de 2025, a GSA instruiu todas as agências federais a revisar contratos com as dez maiores firmas de consultoria, com orientação de encerrar os que não fossem considerados críticos à missão. Julie Sweet declarou na earnings call do Q2 FY2025: *"muitas novas ações de compra desaceleraram, o que está impactando negativamente nossas vendas e receita."* As ações caíram 7,3% no dia. **Isso não é efeito de IA.**
-
-**Conclusão do teste:**
-> Com os dados públicos disponíveis, **não é possível atribuir à IA a desaceleração, as demissões ou o congelamento salarial.** É possível afirmar que as firmas **narram** essas decisões como consequência da IA. Este documento trata a narrativa como narrativa.
 
 ---
 
@@ -685,7 +691,7 @@ Também foram **rebaixados para "estimativa não confirmada"**: QuantumBlack com
 Quatro críticas estruturais foram aceitas e reescreveram o documento:
 
 1. **A versão anterior provava o reposicionamento e escrevia como se tivesse provado a substituição.** A separação entre as duas teses (§1) e o teste de causalidade (§3) nasceram daí.
-2. **Faltava grupo de controle.** O teste cross-firm que os próprios dados permitiam não estava sendo feito — e ele mostra que **intensidade de IA não correlaciona com crescimento**. Junto vieram as causas concorrentes que faltavam: a suspensão da PwC na China e os cortes federais americanos na Accenture.
+2. **Faltava grupo de controle.** O teste cross-firm que os próprios dados permitiam não estava sendo feito. Ao construí-lo encontrei **um erro meu que nenhum dos dois validadores apontou**: a tabela original estava ordenada por crescimento e rotulada como "intensidade de IA", o que produz correlação por construção. O teste foi refeito sem ranking arbitrário (§3), e junto vieram as causas concorrentes que faltavam — a suspensão da PwC na China e os cortes federais americanos na Accenture.
 3. **As nove "hipóteses centrais" eram quatro, e nenhuma era falsificável.** Foram reescritas com *aposta / do que renuncia / o que a desmentiria*, e a **convergência entre elas virou o achado** (insight 3), em vez de um constrangimento a disfarçar.
 4. **A seção de limitações declarava descontos que o corpo do texto não aplicava.** Ela foi movida para o início (§0) e os descontos passaram a ser aplicados onde os números aparecem.
 
