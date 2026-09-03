@@ -6,8 +6,8 @@ Contexto de pesquisa para trabalho de posicionamento.
 
 | Arquivo | O que é |
 |---|---|
-| `analise-consultorias-ia.md` | Análise completa — 9 firmas, ~70 fontes, tabelas comparativas, teste de causalidade, apostas falsificáveis por firma e índice de fontes |
-| `dossie-consultorias-ia.html` | Artefato final publicado — mesma substância em página navegável, com mapa de posicionamento e gráfico de crescimento |
+| `analise-consultorias-ia.md` | Análise em texto: pergunta de negócio, resposta em quatro estados, sete insights com fontes, visão 360 das nove firmas e leitura para o Brasil |
+| `dossie-consultorias-ia.html` | Artefato final publicado: mesma substância em página navegável, com o detalhamento firma a firma e as apostas no formato aposta / do que renuncia / o que a desmentiria |
 
 **Artefato publicado:** https://claude.ai/code/artifact/8fcea637-fa84-42af-b016-a20b07ac9d41
 

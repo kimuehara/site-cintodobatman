@@ -1,17 +1,14 @@
 <title>Consultoria Depois do Analista</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap">
 <style>
 :root{
   --paper:#F3F4F1; --surface:#FBFBF9; --surface-2:#E9EBE6; --sunken:#EDEFEA;
   --ink:#15181A; --ink-2:#3B4348; --muted:#6B747A;
   --rule:#D6DAD4; --rule-strong:#BFC5BD;
-  --accent:#8C2331; --accent-ink:#8C2331; --accent-wash:#F4E6E7;
-  --ok:#1F5C46; --ok-wash:#E2EDE7;
-  --warn:#7E5B0C; --warn-wash:#F3EAD3;
-  --bar:#4A5C68; --bar-wash:#DCE2E5;
-  --shadow:0 1px 2px rgba(21,24,26,.05), 0 8px 24px -16px rgba(21,24,26,.28);
+  --accent:#8C2331; --accent-wash:#F4E6E7;
+  --ok:#1F5C46; --warn:#7E5B0C; --warn-wash:#F3EAD3;
   color-scheme:light dark;
 }
 @media (prefers-color-scheme: dark){
@@ -19,1054 +16,683 @@
     --paper:#131619; --surface:#191D20; --surface-2:#212629; --sunken:#171B1E;
     --ink:#E9EBE7; --ink-2:#B6BEC2; --muted:#8B9399;
     --rule:#2B3135; --rule-strong:#3C4449;
-    --accent:#E4919A; --accent-ink:#E4919A; --accent-wash:#2A1D20;
-    --ok:#7FC7A6; --ok-wash:#18241F;
-    --warn:#D8B25E; --warn-wash:#241E12;
-    --bar:#89A2B2; --bar-wash:#232B30;
-    --shadow:0 1px 2px rgba(0,0,0,.4), 0 8px 24px -16px rgba(0,0,0,.7);
+    --accent:#E4919A; --accent-wash:#2A1D20;
+    --ok:#7FC7A6; --warn:#D8B25E; --warn-wash:#241E12;
   }
 }
 :root[data-theme="dark"]{
   --paper:#131619; --surface:#191D20; --surface-2:#212629; --sunken:#171B1E;
   --ink:#E9EBE7; --ink-2:#B6BEC2; --muted:#8B9399;
   --rule:#2B3135; --rule-strong:#3C4449;
-  --accent:#E4919A; --accent-ink:#E4919A; --accent-wash:#2A1D20;
-  --ok:#7FC7A6; --ok-wash:#18241F;
-  --warn:#D8B25E; --warn-wash:#241E12;
-  --bar:#89A2B2; --bar-wash:#232B30;
-  --shadow:0 1px 2px rgba(0,0,0,.4), 0 8px 24px -16px rgba(0,0,0,.7);
+  --accent:#E4919A; --accent-wash:#2A1D20;
+  --ok:#7FC7A6; --warn:#D8B25E; --warn-wash:#241E12;
 }
 *{box-sizing:border-box}
 body{
   background:var(--paper); color:var(--ink);
   font-family:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
-  font-size:16.5px; line-height:1.62; margin:0;
-  -webkit-font-smoothing:antialiased;
+  font-size:16.5px; line-height:1.62; margin:0; -webkit-font-smoothing:antialiased;
 }
-.wrap{max-width:1120px;margin:0 auto;padding:0 28px}
-.col{max-width:68ch}
-h1,h2,h3,h4{text-wrap:balance;margin:0}
-a{color:var(--accent-ink);text-decoration:none;border-bottom:1px solid color-mix(in srgb,var(--accent) 35%,transparent)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 28px}
+h1,h2,h3,h4{text-wrap:balance;margin:0;font-weight:600}
+a{color:var(--accent);text-decoration:none;border-bottom:1px solid color-mix(in srgb,var(--accent) 32%,transparent)}
 a:hover{border-bottom-color:var(--accent)}
-a:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
-.mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
-.eyebrow{
-  font-family:"IBM Plex Mono",monospace; font-size:11.5px; letter-spacing:.13em;
-  text-transform:uppercase; color:var(--muted); font-weight:500;
-}
-
-/* ---------- masthead ---------- */
-header.mast{border-bottom:2px solid var(--ink);background:var(--surface)}
-.mast-inner{padding:52px 0 34px}
-.kicker{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:baseline;margin-bottom:26px}
-h1{
-  font-family:Newsreader,Georgia,serif; font-weight:500;
-  font-size:clamp(38px,6.4vw,68px); line-height:1.02; letter-spacing:-.018em;
-  max-width:17ch;
-}
-h1 em{font-style:italic;color:var(--accent-ink)}
-.dek{font-size:19px;line-height:1.5;color:var(--ink-2);max-width:56ch;margin-top:20px}
-.mast-meta{
-  display:flex;flex-wrap:wrap;gap:0;margin-top:34px;
-  border-top:1px solid var(--rule);
-}
-.mast-meta div{
-  padding:14px 24px 4px 0;margin-right:24px;border-right:1px solid var(--rule);
-}
-.mast-meta div:last-child{border-right:0}
-.mast-meta .v{font-family:"IBM Plex Mono",monospace;font-size:20px;font-weight:500;display:block;line-height:1.2}
-.mast-meta .k{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);display:block;margin-top:3px}
-
-/* ---------- nav ---------- */
-nav.toc{
-  position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--paper) 92%,transparent);
-  backdrop-filter:blur(8px);border-bottom:1px solid var(--rule);
-}
-nav.toc ul{display:flex;gap:0;list-style:none;margin:0;padding:0;overflow-x:auto;scrollbar-width:thin}
-nav.toc a{
-  display:block;padding:11px 15px;font-family:"IBM Plex Mono",monospace;font-size:11.5px;
-  letter-spacing:.07em;text-transform:uppercase;color:var(--muted);white-space:nowrap;border-bottom:0;
-}
-nav.toc a:hover{color:var(--ink);background:var(--surface-2)}
-
-/* ---------- sections ---------- */
-section{padding:64px 0;border-bottom:1px solid var(--rule)}
-.shead{display:grid;grid-template-columns:64px 1fr;gap:0;margin-bottom:30px;align-items:start}
-.snum{
-  font-family:"IBM Plex Mono",monospace;font-size:12px;font-weight:600;color:var(--accent-ink);
-  padding-top:9px;letter-spacing:.04em;
-}
-h2{font-family:Newsreader,Georgia,serif;font-weight:500;font-size:clamp(27px,3.5vw,38px);line-height:1.13;letter-spacing:-.012em;max-width:22ch}
-.sub{color:var(--muted);font-size:15px;margin-top:9px;max-width:62ch}
-.body{margin-left:0}
-@media(min-width:860px){.body{margin-left:64px}}
-h3{font-family:Newsreader,Georgia,serif;font-weight:600;font-size:23px;line-height:1.25;margin:44px 0 12px}
-h4{font-size:15px;font-weight:600;margin:26px 0 8px;letter-spacing:-.005em}
-p{margin:0 0 17px;max-width:68ch}
-ul,ol{max-width:68ch;padding-left:22px;margin:0 0 18px}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
+p{margin:0 0 17px;max-width:70ch}
+ul,ol{max-width:70ch;padding-left:22px;margin:0 0 18px}
 li{margin-bottom:9px}
-strong{font-weight:600}
+.label{font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:600}
 
-/* ---------- verdict ---------- */
-.verdicts{display:grid;gap:2px;background:var(--rule);border:1px solid var(--rule);margin:6px 0 30px}
-.vd{background:var(--surface);padding:20px 22px 20px 26px;position:relative}
+header.mast{border-bottom:2px solid var(--ink);background:var(--surface)}
+.mast-inner{padding:54px 0 36px}
+h1{font-size:clamp(36px,6vw,62px);line-height:1.04;letter-spacing:-.022em;font-weight:600;max-width:16ch;margin-top:22px}
+.dek{font-size:19.5px;line-height:1.5;color:var(--ink-2);max-width:56ch;margin-top:20px;font-weight:400}
+.mast-meta{display:flex;flex-wrap:wrap;margin-top:34px;border-top:1px solid var(--rule)}
+.mast-meta div{padding:14px 24px 4px 0;margin-right:24px;border-right:1px solid var(--rule)}
+.mast-meta div:last-child{border-right:0}
+.mast-meta .v{font-size:21px;font-weight:600;display:block;line-height:1.2;font-variant-numeric:tabular-nums}
+.mast-meta .k{font-size:11px;letter-spacing:.11em;text-transform:uppercase;color:var(--muted);display:block;margin-top:3px;font-weight:600}
+
+section{padding:60px 0;border-bottom:1px solid var(--rule)}
+h2{font-size:clamp(25px,3.2vw,34px);line-height:1.16;letter-spacing:-.014em;max-width:24ch}
+.sub{color:var(--muted);font-size:15.5px;margin-top:9px;max-width:64ch}
+h3{font-size:21px;line-height:1.3;margin:42px 0 12px;letter-spacing:-.008em}
+h4{font-size:15.5px;font-weight:600;margin:24px 0 8px}
+
+.q{background:var(--surface);border:1px solid var(--rule);border-left:4px solid var(--accent);padding:26px 28px;margin:22px 0 10px}
+.q .label{display:block;margin-bottom:12px}
+.q p{font-size:19px;line-height:1.5;color:var(--ink);max-width:62ch;font-weight:500}
+.q p:last-child{margin-bottom:0}
+.q .side{font-size:15.5px;font-weight:400;color:var(--ink-2);margin-top:14px}
+
+.verdicts{display:grid;gap:2px;background:var(--rule);border:1px solid var(--rule);margin:24px 0}
+.vd{background:var(--surface);padding:19px 22px 19px 26px;position:relative}
 .vd::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--muted)}
 .vd.ok::before{background:var(--ok)} .vd.no::before{background:var(--accent)} .vd.abs::before{background:var(--warn)}
-.vd .tag{
-  font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.11em;text-transform:uppercase;
-  font-weight:600;display:block;margin-bottom:7px;
-}
-.vd.ok .tag{color:var(--ok)} .vd.no .tag{color:var(--accent-ink)} .vd.abs .tag{color:var(--warn)}
+.vd .tag{font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;display:block;margin-bottom:7px}
+.vd.ok .tag{color:var(--ok)} .vd.no .tag{color:var(--accent)} .vd.abs .tag{color:var(--warn)}
 .vd p{margin:0;font-size:15.5px;max-width:none}
-.vd p+p{margin-top:9px}
 
-/* ---------- pull ---------- */
-.pull{
-  font-family:Newsreader,Georgia,serif;font-size:22px;line-height:1.4;font-style:italic;
-  border-left:3px solid var(--accent);padding:4px 0 4px 22px;margin:30px 0;max-width:60ch;color:var(--ink);
-}
-.pull strong{font-style:normal;font-weight:600}
-.note{
-  background:var(--sunken);border:1px solid var(--rule);padding:17px 20px;margin:26px 0;
-  font-size:14.5px;color:var(--ink-2);
-}
-.note .lbl{font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.11em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:6px;font-weight:600}
-.note p{max-width:none;margin-bottom:10px}
-.note p:last-child{margin-bottom:0}
-.note.flag{background:var(--warn-wash);border-color:color-mix(in srgb,var(--warn) 30%,transparent)}
-.note.flag .lbl{color:var(--warn)}
+.ins{display:grid;grid-template-columns:44px 1fr;padding:24px 0;border-top:1px solid var(--rule)}
+.ins:last-of-type{border-bottom:1px solid var(--rule)}
+.ins .n{font-size:13px;font-weight:700;color:var(--accent);padding-top:3px;font-variant-numeric:tabular-nums}
+.ins h4{margin:0 0 8px;font-size:18.5px;line-height:1.3;letter-spacing:-.008em}
+.ins p{margin:0 0 10px;font-size:15.5px;color:var(--ink-2)}
+.src{font-size:13px;color:var(--muted);max-width:none;margin:12px 0 0;line-height:1.7}
+.src .label{margin-right:8px;font-size:10.5px}
+.src a{color:var(--ink-2);border-bottom-color:var(--rule-strong)}
+.src a:hover{color:var(--accent);border-bottom-color:var(--accent)}
 
-/* ---------- insights ---------- */
-.insights{counter-reset:ins;display:grid;gap:0;margin-top:8px}
-.ins{display:grid;grid-template-columns:46px 1fr;gap:0;padding:22px 0;border-top:1px solid var(--rule)}
-.ins:last-child{border-bottom:1px solid var(--rule)}
-.ins::before{
-  counter-increment:ins;content:counter(ins,decimal-leading-zero);
-  font-family:"IBM Plex Mono",monospace;font-size:12px;font-weight:600;color:var(--accent-ink);padding-top:4px;
-}
-.ins h4{margin:0 0 7px;font-size:17px;font-family:Newsreader,Georgia,serif;font-weight:600;line-height:1.3}
-.ins p{margin:0;font-size:15.5px;color:var(--ink-2)}
-.ins p+p{margin-top:9px}
-
-/* ---------- tables ---------- */
 .scroller{overflow-x:auto;border:1px solid var(--rule);background:var(--surface);margin:24px 0}
-table{border-collapse:collapse;width:100%;font-size:13.5px;min-width:620px}
-caption{
-  text-align:left;padding:13px 16px;border-bottom:1px solid var(--rule);background:var(--surface-2);
-  font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;
-  color:var(--muted);font-weight:600;
-}
-th,td{padding:11px 14px;text-align:left;vertical-align:top;border-bottom:1px solid var(--rule)}
-thead th{
-  font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;
-  color:var(--muted);font-weight:600;background:var(--sunken);position:sticky;top:0;white-space:nowrap;
-}
+table{border-collapse:collapse;width:100%;font-size:13.5px;min-width:1320px;table-layout:fixed}
+caption{text-align:left;padding:13px 16px;border-bottom:1px solid var(--rule);background:var(--surface-2);font-size:11px;letter-spacing:.11em;text-transform:uppercase;color:var(--muted);font-weight:700}
+th,td{padding:12px 14px;text-align:left;vertical-align:top;border-bottom:1px solid var(--rule)}
+thead th{font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);font-weight:700;background:var(--sunken);white-space:nowrap}
 tbody tr:last-child td{border-bottom:0}
 tbody tr:hover{background:var(--sunken)}
 td.firm{font-weight:600;white-space:nowrap}
-.num{font-family:"IBM Plex Mono",monospace;font-variant-numeric:tabular-nums;white-space:nowrap}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+td.fontes{font-size:12.5px;line-height:1.6}
+td.fontes a{color:var(--ink-2);border-bottom-color:var(--rule-strong);display:block;margin-bottom:4px}
+td.fontes a:hover{color:var(--accent);border-bottom-color:var(--accent)}
+.ok-mark{color:var(--ok);font-weight:700}
 
-/* ---------- chips ---------- */
-.chip{
-  display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.06em;
-  padding:2px 7px;border:1px solid var(--rule-strong);color:var(--muted);white-space:nowrap;
-  text-transform:uppercase;font-weight:600;
-}
+.chip{display:inline-block;font-size:10.5px;letter-spacing:.06em;padding:2px 7px;border:1px solid var(--rule-strong);color:var(--muted);white-space:nowrap;text-transform:uppercase;font-weight:700}
 .chip.w{background:var(--warn-wash);border-color:color-mix(in srgb,var(--warn) 34%,transparent);color:var(--warn)}
-.chip.a{background:var(--accent-wash);border-color:color-mix(in srgb,var(--accent) 34%,transparent);color:var(--accent-ink)}
-.chip.g{background:var(--ok-wash);border-color:color-mix(in srgb,var(--ok) 34%,transparent);color:var(--ok)}
 
-/* ---------- firm ---------- */
-.firm-block{border-top:2px solid var(--ink);padding-top:22px;margin-top:52px}
-.firm-block:first-of-type{margin-top:12px}
-.firm-head{display:flex;flex-wrap:wrap;gap:12px;align-items:baseline;justify-content:space-between;margin-bottom:6px}
-.firm-head h3{margin:0;font-size:27px}
-.firm-tag{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);font-weight:600}
-.bet{background:var(--surface);border:1px solid var(--rule);border-left:3px solid var(--accent);padding:18px 20px;margin:24px 0}
-.bet .hdr{font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.11em;text-transform:uppercase;color:var(--accent-ink);font-weight:600;margin-bottom:12px}
+.firm-block{border-top:2px solid var(--ink);padding-top:20px;margin-top:46px}
+.firm-block:first-of-type{margin-top:10px}
+.firm-head{display:flex;flex-wrap:wrap;gap:12px;align-items:baseline;justify-content:space-between;margin-bottom:8px}
+.firm-head h3{margin:0;font-size:24px}
+.firm-tag{font-size:11.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.bet{background:var(--surface);border:1px solid var(--rule);border-left:3px solid var(--accent);padding:17px 20px;margin:20px 0}
+.bet .hdr{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:700;margin-bottom:11px}
 .bet dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:9px 16px;font-size:15px}
-.bet dt{font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);font-weight:600;padding-top:4px;white-space:nowrap}
+.bet dt{font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700;padding-top:4px;white-space:nowrap}
 .bet dd{margin:0}
 @media(max-width:620px){.bet dl{grid-template-columns:1fr;gap:2px 0}.bet dd{margin-bottom:10px}}
-.srcs{font-size:13.5px;color:var(--muted);margin-top:18px;line-height:1.75;max-width:none}
-.srcs .lbl{font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.11em;text-transform:uppercase;font-weight:600;color:var(--muted);margin-right:8px}
-.srcs a{color:var(--ink-2);border-bottom-color:var(--rule-strong)}
-.srcs a:hover{color:var(--accent-ink);border-bottom-color:var(--accent)}
 
-/* ---------- figures ---------- */
-figure{margin:28px 0;background:var(--surface);border:1px solid var(--rule);padding:22px 20px 16px}
-figure svg{display:block;width:100%;height:auto;overflow:visible}
-figcaption{font-size:13px;color:var(--muted);margin-top:14px;padding-top:12px;border-top:1px solid var(--rule);max-width:none}
-.fig-title{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:16px}
-.fig-scroll{overflow-x:auto}
-.fig-scroll>svg{min-width:560px}
+.note{background:var(--sunken);border:1px solid var(--rule);padding:16px 20px;margin:24px 0;font-size:14.5px;color:var(--ink-2)}
+.note .label{display:block;margin-bottom:6px;font-size:10.5px}
+.note p{max-width:none;margin-bottom:10px}
+.note p:last-child{margin-bottom:0}
+.note.flag{background:var(--warn-wash);border-color:color-mix(in srgb,var(--warn) 30%,transparent)}
+.note.flag .label{color:var(--warn)}
 
-/* ---------- sources index ---------- */
-.srcgrid{display:grid;gap:22px;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));margin-top:12px}
-.srcgrid section{padding:0;border:0}
-.srcgrid h4{margin:0 0 8px;font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent-ink)}
-.srcgrid ul{list-style:none;padding:0;margin:0;font-size:13.5px;line-height:1.6}
-.srcgrid li{margin-bottom:7px}
-.srcgrid a{color:var(--ink-2);border-bottom-color:var(--rule)}
+.kpis{display:grid;gap:2px;background:var(--rule);border:1px solid var(--rule);grid-template-columns:repeat(auto-fit,minmax(180px,1fr));margin:24px 0}
+.kpi{background:var(--surface);padding:18px 20px}
+.kpi .v{font-size:26px;font-weight:600;line-height:1.15;font-variant-numeric:tabular-nums;display:block}
+.kpi .k{font-size:13px;color:var(--ink-2);margin-top:6px;display:block;line-height:1.45}
 
-footer{padding:44px 0 64px;color:var(--muted);font-size:13.5px}
-footer p{max-width:70ch}
-hr.rule{border:0;border-top:1px solid var(--rule);margin:38px 0}
+.srcgrid{display:grid;gap:24px;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));margin-top:14px}
+.srcbox h4{margin:0 0 8px;font-size:11px;letter-spacing:.11em;text-transform:uppercase;color:var(--accent)}
+.srcbox ul{list-style:none;padding:0;margin:0;font-size:13.5px;line-height:1.6}
+.srcbox li{margin-bottom:7px}
+.srcbox a{color:var(--ink-2);border-bottom-color:var(--rule)}
+
+footer{padding:42px 0 62px;color:var(--muted);font-size:13.5px}
+footer p{max-width:72ch}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 
 <header class="mast">
   <div class="wrap mast-inner">
-    <div class="kicker">
-      <span class="eyebrow">Dossiê de inteligência competitiva</span>
-      <span class="eyebrow" style="color:var(--accent-ink)">Data de corte · setembro 2026</span>
-    </div>
-    <h1>A consultoria depois do <em>analista</em></h1>
-    <p class="dek">Nove firmas de consultoria estratégica se reposicionaram diante da IA generativa entre 2023 e 2026. Este dossiê separa o que está provado do que apenas se narra — e mostra que a ameaça real não é o cliente com um chatbot.</p>
+    <span class="label">Dossiê de inteligência competitiva · setembro de 2026</span>
+    <h1>A consultoria depois do analista</h1>
+    <p class="dek">Nove firmas de consultoria estratégica se reposicionaram diante da IA generativa entre 2023 e 2026.</p>
     <div class="mast-meta">
       <div><span class="v">9</span><span class="k">firmas analisadas</span></div>
-      <div><span class="v">~70</span><span class="k">fontes públicas</span></div>
+      <div><span class="v">70</span><span class="k">fontes públicas</span></div>
       <div><span class="v">2</span><span class="k">validadores independentes</span></div>
       <div><span class="v">12</span><span class="k">correções aplicadas</span></div>
     </div>
   </div>
 </header>
 
-<nav class="toc" aria-label="Seções">
-  <div class="wrap"><ul>
-    <li><a href="#leitura">00 · Como ler</a></li>
-    <li><a href="#veredito">01 · Veredito</a></li>
-    <li><a href="#tabela">02 · Visão 360</a></li>
-    <li><a href="#causalidade">03 · Causalidade</a></li>
-    <li><a href="#firmas">05 · As nove firmas</a></li>
-    <li><a href="#forcas">06 · Forças</a></li>
-    <li><a href="#contra">07 · Contra-argumento</a></li>
-    <li><a href="#validacao">09 · Validação</a></li>
-    <li><a href="#fontes">10 · Fontes</a></li>
-  </ul></div>
-</nav>
-
-<!-- 00 -->
-<section id="leitura">
+<section>
   <div class="wrap">
-    <div class="shead"><div class="snum">00</div><div>
-      <h2>Como ler este documento</h2>
-      <p class="sub">Três camadas de confiança, separadas de propósito — porque a maior parte do material sobre este tema as mistura.</p>
-    </div></div>
-    <div class="body">
-      <div class="scroller"><table>
-        <caption>Marcação de confiança usada em todo o dossiê</caption>
-        <thead><tr><th>Camada</th><th>O que é</th><th>Como aparece</th></tr></thead>
-        <tbody>
-          <tr><td class="firm">Fato verificável</td><td>Data, valor reportado, anúncio público, aquisição, citação atribuída</td><td>Texto normal, com link à fonte</td></tr>
-          <tr><td class="firm">Número autorreportado</td><td>Métrica que a própria firma produz, define e não audita</td><td><span class="chip w">⚠︎ autorreportado</span></td></tr>
-          <tr><td class="firm">Inferência analítica</td><td>Leitura minha do comportamento observado — não declaração da firma</td><td><span class="chip">inferência</span></td></tr>
-        </tbody>
-      </table></div>
+    <div class="q">
+      <span class="label">A pergunta de negócio que originou a pesquisa</span>
+      <p>Consultoria estratégica é um conhecimento parcialmente substituível pela IA generativa? Se for, as grandes firmas deveriam estar se reposicionando tanto na marca quanto no produto.</p>
+      <p class="side">Isso é verdade? O que exatamente cada firma está fazendo, como está fazendo, e qual a hipótese central que assumiu.</p>
+    </div>
 
-      <h3>Os descontos que este documento já aplicou</h3>
-      <p>Sete das nove firmas são sociedades privadas: seus números são <strong>autorreportados e não auditados por obrigação</strong>. Só Accenture e Capgemini têm demonstrações reguladas.</p>
-      <ul>
-        <li><strong>"Receita de IA" não tem definição padrão.</strong> Cada firma define o que conta, e há incentivo forte para reclassificar como "IA" o que em 2022 se chamava "digital". Nenhuma divulga a série que permitiria separar crescimento novo de troca de rótulo.</li>
-        <li><strong>Contagem de agentes é métrica narrativa.</strong> "25.000", "50.000 em desenvolvimento", "1.000 em desenvolvimento" não têm definição comum. <em>Em desenvolvimento</em> não é uma quantidade — é uma intenção.</li>
-        <li><strong>Compromisso não é realização.</strong> "US$ 3 bi até 2030" não pertence à mesma categoria que "US$ 70,5 bi de receita em 2025".</li>
-        <li><strong>Nenhuma firma divulgou um único número de ARR</strong> dos produtos de assinatura que lançou — Zora AI, agent OS, Workbench, EY.ai Agentic Platform. <strong>Esse silêncio é informação.</strong></li>
-      </ul>
-
-      <div class="note flag">
-        <span class="lbl">Dois números disputados — leia antes do resto</span>
-        <p><strong>O "25%" da BCG tem duas leituras incompatíveis.</strong> O release primário diz: <em>"serviços focados em IA e tecnologia representam agora <strong>mais de 40%</strong> da receita total, <strong>impulsionados por 25% de crescimento ano a ano</strong> em serviços de IA."</em> Na fonte primária, o 25% é <strong>taxa de crescimento</strong>. A Bloomberg reportou o mesmo número como <strong>participação na receita</strong>. Onde este documento usa "25% da receita", a atribuição é à Bloomberg — e os ~US$ 3,6 bi que circulam são <strong>aritmética derivada</strong>, não cifra reportada por ninguém. O número da própria BCG que não é ambíguo: <strong>IA + tecnologia &gt; 40% da receita</strong>.</p>
-        <p><strong>O "50.000 agentes" da EY não é do ano fiscal de 2025.</strong> A cifra do FY2025 é de <strong>~1.000 agentes</strong> em desenvolvimento ou produção. Os ~50.000 vêm de um anúncio separado, de 2026, do EY Global Delivery Services em Bengaluru, e se referem a agentes <strong>já implantados</strong> ali — com meta de 100.000 até 2028. Misturar os dois infla a aparência de escala em cinquenta vezes.</p>
+    <h3>A resposta em quatro estados</h3>
+    <div class="verdicts">
+      <div class="vd ok">
+        <span class="tag">Provado · alta confiança</span>
+        <p><strong>O reposicionamento existe.</strong> Nove firmas, entre 2023 e 2026, lançaram plataforma própria de IA, fecharam aliança com laboratório de fronteira, criaram produto vendável, reorganizaram a estrutura societária e trocaram o vocabulário de marca. Não é campanha publicitária: envolve fusão de unidades de negócio, encargos de reestruturação de centenas de milhões de dólares, demissões em massa e mudança na forma como sócios são remunerados.</p>
       </div>
-
-      <div class="note">
-        <span class="lbl">Limitação de método, declarada de frente</span>
-        <p>A ferramenta de leitura direta de páginas estava <strong>bloqueada pelo proxy de rede do ambiente</strong> durante toda a pesquisa. O trabalho foi feito por busca web, que retorna síntese e URLs. <strong>Consequência prática: os links são reais e verificáveis por você, mas o conteúdo foi obtido por síntese, não por leitura integral das páginas.</strong> Antes de usar qualquer número em decisão de alto risco, abra as fontes marcadas como primárias.</p>
+      <div class="vd ok">
+        <span class="tag">Provado · confiança média</span>
+        <p><strong>A camada de produção analítica foi comoditizada.</strong> Pesquisa, benchmark, modelagem e produção de material tiveram o custo marginal derrubado por ferramentas que as próprias firmas construíram. É a primeira vez em cinco ondas tecnológicas que a automação atinge o artefato central do ofício, e não apenas a infraestrutura ao redor dele.</p>
+      </div>
+      <div class="vd no">
+        <span class="tag">Não provado</span>
+        <p><strong>Que a IA seja a causa da desaceleração, das demissões e da mudança de preço.</strong> Todas essas variáveis têm causas concorrentes documentadas: juros altos, colapso de fusões e aquisições, ressaca da contratação excessiva de 2021 e 2022, além de choques grandes por firma. A suspensão regulatória da PwC na China e os cortes de contratos federais americanos na Accenture explicam boa parte do que se atribui à IA.</p>
+      </div>
+      <div class="vd abs">
+        <span class="tag">Explicitamente ausente</span>
+        <p><strong>Evidência de substituição na ponta do cliente.</strong> Não há caso público relevante de contrato cancelado porque o cliente resolveu o problema sozinho com IA. A pressão documentada vem de dentro, da produtividade interna que tornou a hora faturável um indicador de valor indefensável. Não vem de fora.</p>
       </div>
     </div>
   </div>
 </section>
 
-<!-- 01 -->
-<section id="veredito">
+<section>
   <div class="wrap">
-    <div class="shead"><div class="snum">01</div><div>
-      <h2>A resposta direta à pergunta</h2>
-      <p class="sub">A tese de partida: <em>"consultoria estratégica é parcialmente substituível pela IA generativa, logo as firmas devem estar se reposicionando em branding e em produto."</em></p>
+    <h2>Os sete insights centrais</h2>
+    <p class="sub">Cada insight traz as fontes que o sustentam, clicáveis e conferidas pelo auditor. As marcadas como primárias são releases e páginas das próprias organizações.</p>
+
+    <div class="ins"><div class="n">01</div><div>
+      <h4>O que a IA substituiu foi a base da pirâmide, não o topo</h4>
+      <p>Foi automatizado exatamente o trabalho do analista júnior, que era o motor econômico do modelo e não um detalhe operacional. O Lilli, da McKinsey, roda mais de 500 mil prompts por mês com cerca de 30% de economia de tempo em pesquisa e síntese. Julgamento, responsabilidade contratual e acesso ao conselho seguem intactos.</p>
+      <p>A confirmação vem do outro lado: as três grandes de estratégia congelaram o salário de entrada por três anos consecutivos, mantendo a compensação de primeiro ano em US$ 135 mil a 140 mil para graduação e US$ 270 mil a 285 mil para MBA.</p>
+      <p class="src"><span class="label">Fontes</span>
+        <a href="https://www.mckinsey.com/capabilities/tech-and-ai/how-we-help-clients/rewiring-the-way-mckinsey-works-with-lilli">McKinsey, plataforma Lilli (primária)</a> ·
+        <a href="https://www.mckinsey.com/capabilities/tech-and-ai/our-insights/what-mckinsey-learned-while-creating-its-generative-ai-platform">McKinsey, o que aprendeu ao criar a plataforma (primária)</a> ·
+        <a href="https://tech.slashdot.org/story/25/12/01/1241232/top-consultancies-freeze-starting-salaries-as-ai-threatens-pyramid-model">Financial Times, congelamento de salários de entrada</a>
+      </p>
     </div></div>
-    <div class="body">
-      <p class="pull"><strong>A tese se confirma em uma metade e permanece não provada na outra</strong> — e a distinção importa mais do que a confirmação.</p>
 
-      <div class="verdicts">
-        <div class="vd ok">
-          <span class="tag">✓ Provado · alta confiança</span>
-          <p><strong>O reposicionamento existe.</strong> Nove firmas, entre 2023 e 2026, lançaram plataforma própria de IA, fecharam aliança com laboratório de fronteira, criaram produto vendável, reorganizaram estrutura societária e trocaram o vocabulário de marca. Não é campanha publicitária: envolve fusão de unidades de negócio, encargos de reestruturação de centenas de milhões de dólares, demissões em massa e mudança em como sócios são remunerados.</p>
-        </div>
-        <div class="vd ok">
-          <span class="tag">✓ Provado · confiança média</span>
-          <p><strong>A camada de produção analítica foi comoditizada.</strong> Pesquisa, benchmark, modelagem e produção de material tiveram o custo marginal derrubado — por ferramentas que as próprias firmas construíram. É a primeira vez em cinco ondas tecnológicas (reengenharia, e-business, offshoring, cloud, digital) que a automação atinge <strong>o artefato central do ofício</strong>, e não apenas a infraestrutura ao redor dele.</p>
-        </div>
-        <div class="vd no">
-          <span class="tag">✕ Não provado</span>
-          <p><strong>Que a IA seja a causa da desaceleração, das demissões e da mudança de preço.</strong> Todas essas variáveis têm causas concorrentes documentadas que esta pesquisa não isola: juros altos e colapso de M&amp;A, ressaca da contratação excessiva de 2021–22, e choques grandes por firma — a suspensão regulatória da PwC na China e os cortes de contratos federais americanos na Accenture.</p>
-        </div>
-        <div class="vd abs">
-          <span class="tag">⛔ Explicitamente ausente</span>
-          <p><strong>Evidência de substituição na ponta do cliente.</strong> Não há caso público relevante de contrato cancelado porque o cliente resolveu o problema sozinho com IA. <strong>A pressão documentada vem de dentro</strong> — da produtividade interna que tornou a hora faturável um proxy indefensável — <strong>não de fora</strong>.</p>
-        </div>
+    <div class="ins"><div class="n">02</div><div>
+      <h4>O modelo econômico está sendo desmontado por dentro, e já chegou ao bolso dos sócios</h4>
+      <p>Se a IA faz o trabalho do júnior, a diferença entre custo e taxa desaparece e a hora deixa de indicar valor. Daí a migração para preço por resultado, que hoje responde por cerca de um quarto dos honorários globais da McKinsey.</p>
+      <p>A consequência não óbvia é de caixa. Cobrar por resultado significa receber depois, às vezes anos depois, e receber menos se a meta falhar. Isso quebra o fluxo de uma sociedade que distribui quase todo o lucro anualmente. Segundo o Financial Times, a McKinsey respondeu com um plano chamado <strong>Project Acorn</strong>: a parcela em dinheiro do prêmio anual do sócio cai de cerca de 95% para 90%, com a diferença convertida em participação. O plano levou mais de dois anos para ser fechado, depois de um rascunho anterior chamado Project Oak que exigia ainda mais capital dos sócios seniores.</p>
+      <p><strong>Quando uma sociedade centenária muda a forma como paga os próprios sócios, não está seguindo tendência. Está reconhecendo que o motor financeiro mudou.</strong></p>
+      <p class="src"><span class="label">Fontes</span>
+        <a href="https://www.innovaiden.com/insights/project-acorn-consulting-partnership-reset">Financial Times via Innovaiden, Project Acorn e o reajuste da sociedade</a> ·
+        <a href="https://www.big4news.com/p/mckinseys-project-acorn-a-canary">Big4News, Project Acorn</a> ·
+        <a href="https://www.gurufocus.com/news/8862815/mckinseys-compensation-reform-shift-towards-equity-payments">GuruFocus, reforma da remuneração</a>
+      </p>
+    </div></div>
+
+    <div class="ins"><div class="n">03</div><div>
+      <h4>As nove convergiram para as mesmas apostas, e a convergência é o achado</h4>
+      <p>Analisando o conteúdo real das apostas, as nove estratégias supostamente distintas colapsam em quatro. Valor migra para quem constrói, em BCG, Accenture e Capgemini. Confiança e domínio regulado são o fosso, em EY e KPMG. Serviço vira produto, em Deloitte e PwC. E duas apostas genuinamente singulares: trocar alavancagem humana por agentes e cobrar por impacto, na McKinsey, e ser canal e não dono, na Bain.</p>
+      <p><strong>Se quase todas apostam na mesma coisa, nenhuma tem vantagem, e o retorno escoa para o fornecedor do modelo em vez de ficar com elas.</strong></p>
+      <p class="src"><span class="label">Fontes</span>
+        <a href="https://openai.com/index/frontier-alliance-partners/">OpenAI, parceiras das Frontier Alliances (primária)</a> ·
+        <a href="https://www.bcg.com/press/23april2026-bcg-revenue-22nd-consecutive-year-growth">BCG, resultados 2025 (primária)</a> ·
+        <a href="https://www.prnewswire.com/news-releases/deloitte-unveils-zora-ai-agentic-ai-for-tomorrows-workforce-302404892.html">Deloitte, lançamento da Zora AI (primária)</a> ·
+        <a href="https://www.pwc.com/us/en/services/ai/agent-os.html">PwC, agent OS (primária)</a> ·
+        <a href="https://kpmg.com/xx/en/what-we-do/services/ai/agentic-ai-platform.html">KPMG, Workbench (primária)</a>
+      </p>
+    </div></div>
+
+    <div class="ins"><div class="n">04</div><div>
+      <h4>Os laboratórios entraram na consultoria. O fornecedor virou concorrente</h4>
+      <p>Em uma única semana de maio de 2026, a hipótese de desintermediação virou fato de mercado. Em 11 de maio a OpenAI lançou a <strong>Deployment Company</strong>, com US$ 4 bilhões de aporte inicial de 19 investidores e avaliação de US$ 14 bilhões, e comprou a <strong>Tomoro</strong>, consultoria de IA de cerca de 150 especialistas sediada em Londres. Em 4 de maio a Anthropic criou, com Blackstone, Hellman &amp; Friedman e Goldman Sachs, uma firma de serviços corporativos avaliada em US$ 1,5 bilhão.</p>
+      <p>Ambas operam com engenheiros embarcados dentro do cliente, não com consultores. E a segmentação é cirúrgica: a OpenAI mirou private equity, onde a <strong>Bain</strong> é líder global, e a Anthropic mirou empresas de médio porte, onde a Big Four tem a pior economia unitária.</p>
+      <p class="src"><span class="label">Fontes</span>
+        <a href="https://openai.com/index/openai-launches-the-deployment-company/">OpenAI, lançamento da Deployment Company (primária)</a> ·
+        <a href="https://www.anthropic.com/news/enterprise-ai-services-company">Anthropic, nova firma de serviços corporativos (primária)</a> ·
+        <a href="https://www.blackstone.com/news/press/anthropic-partners-with-blackstone-hellman-friedman-and-goldman-sachs-to-launch-enterprise-ai-services-firm/">Blackstone, o mesmo anúncio (primária)</a> ·
+        <a href="https://www.bloomberg.com/news/articles/2026-05-11/openai-to-buy-consulting-firm-for-private-equity-joint-venture">Bloomberg, OpenAI compra a Tomoro</a> ·
+        <a href="https://www.cnbc.com/2026/05/04/anthropic-goldman-blackstone-ai-venture.html">CNBC, a operação de US$ 1,5 bilhão</a> ·
+        <a href="https://fortune.com/2026/05/04/anthropic-claude-consulting-industry-joint-venture-blackstone-goldman-sachs/">Fortune, Anthropic mira a indústria de consultoria</a>
+      </p>
+    </div></div>
+
+    <div class="ins"><div class="n">05</div><div>
+      <h4>A defesa da Bain foi comprar a ameaça, e isso é proteção, não vantagem</h4>
+      <p>A Bain não competiu com a OpenAI Deployment Company. Investiu nela. É o movimento mais revelador do setor inteiro: comprar cadeira na mesa do próprio desintermediador em potencial é confissão de vulnerabilidade estrutural, não demonstração de força. Vale lembrar que o veículo mira exatamente o segmento de private equity, onde a Bain lidera.</p>
+      <p class="src"><span class="label">Fontes</span>
+        <a href="https://www.bain.com/about/media-center/press-releases/2026/bain-company-openai-a-new-venture-to-deploy-ai-at-enterprise-scale/">Bain, investimento na Deployment Company (primária)</a> ·
+        <a href="https://www.bain.com/about/media-center/press-releases/2026/bain-company-named-an-openai-elite-partner/">Bain, nomeada OpenAI Elite Partner (primária)</a> ·
+        <a href="https://www.consulting.us/news/13396/bain-company-invests-in-openai-deployment-company">Consulting.us, análise do investimento</a>
+      </p>
+    </div></div>
+
+    <div class="ins"><div class="n">06</div><div>
+      <h4>O paradoxo que o setor repete não pode ser testado. A versão útil é uma corrida com prazo</h4>
+      <p>A formulação corrente diz que a IA destrói o trabalho de entrada e cria a demanda de saída ao mesmo tempo. Ela absorve qualquer resultado e por isso não informa nada: receita sobe, foi a criação; receita cai, foi a destruição.</p>
+      <p>A versão que vale é assimétrica no tempo. A destruição da camada de produção é estrutural e permanente, porque o custo marginal de pesquisar, sintetizar e produzir material foi a zero e não retorna. A criação de demanda por transformação é cíclica e finita, porque toda onda de adoção anterior se esgotou. <strong>A pergunta real é se a onda dura o suficiente para financiar a reconstrução do modelo antes de passar.</strong> É isso que explica a pressa incomum dos movimentos recentes.</p>
+      <p>O estudo do MIT que todos citam, segundo o qual 95% dos pilotos corporativos de IA não geram retorno mensurável, é usado só na direção conveniente. Ele é artigo não revisado por pares, sem base de comparação, e tem uma leitura que o setor evita: <strong>as consultorias estavam dentro daqueles pilotos.</strong> Só a Accenture registrou US$ 5,9 bilhões em contratações de IA generativa.</p>
+      <p class="src"><span class="label">Fontes</span>
+        <a href="https://www.forbes.com/sites/jasonsnyder/2025/08/26/mit-finds-95-of-genai-pilots-fail-because-companies-avoid-friction/">Forbes, estudo do MIT sobre pilotos de IA</a> ·
+        <a href="https://www.ciodive.com/news/why-enterprise-ai-pilots-fail/808751/">CIO Dive, por que os pilotos falham</a> ·
+        <a href="https://www.ciodive.com/news/accenture-generative-ai-revenue-skills-training-data-modernization/761161/">CIO Dive, receita e contratações de IA da Accenture</a>
+      </p>
+    </div></div>
+
+    <div class="ins"><div class="n">07</div><div>
+      <h4>O risco reputacional virou variável estratégica, e já teve seu caso emblemático</h4>
+      <p>Em outubro de 2025 a Deloitte Austrália devolveu a última parcela, cerca de A$ 97 mil, de um contrato de A$ 440 mil com o governo federal. O relatório entregue tinha notas de rodapé incorretas, referências inexistentes e citações fabricadas, incluindo uma atribuída a um juiz federal. A firma admitiu ter usado GPT-4o via Azure.</p>
+      <p>Numa indústria cujo ativo é credibilidade, alucinação não é falha técnica: é risco existencial de marca. Isso explica por que EY, KPMG e PwC posicionam governança como produto. E levanta a pergunta que ninguém no setor está fazendo: <strong>quem audita a independência de quem vende confiança?</strong> As mesmas firmas diagnosticam a necessidade de IA do cliente, vendem a implementação, revendem a licença do modelo com margem e, no caso da Big Four, auditam empresas que compram tudo isso.</p>
+      <p class="src"><span class="label">Fontes</span>
+        <a href="https://fortune.com/2025/10/07/deloitte-ai-australia-government-report-hallucinations-technology-290000-refund">Fortune, reembolso ao governo australiano</a> ·
+        <a href="https://oecd.ai/en/incidents/2025-10-05-be45">OECD.AI, registro oficial do incidente</a> ·
+        <a href="https://www.cnbc.com/2024/05/29/pwc-to-become-openais-first-reseller-and-largest-enterprise-user.html">CNBC, PwC como primeira revendedora da OpenAI</a>
+      </p>
+    </div></div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Visão 360</h2>
+    <p class="sub">Anos fiscais diferem entre firmas. Onde disponível, o crescimento está padronizado em moeda local. A coluna de fontes traz o material auditado que sustenta cada linha. O símbolo <span class="chip w">⚠︎</span> marca número autorreportado pela firma, sem auditoria externa e sem definição padronizada.</p>
+
+    <div class="scroller"><table>
+      <caption>As nove firmas: aposta, plataforma, aliança, indicadores e fontes auditadas</caption>
+      <colgroup><col style="width:104px"><col style="width:210px"><col style="width:200px"><col style="width:186px"><col style="width:250px"><col style="width:126px"><col style="width:244px"></colgroup>
+      <thead><tr>
+        <th>Firma</th><th>Aposta central (inferência)</th><th>Plataforma e produto</th><th>Aliança de fronteira</th><th>Indicadores</th><th>Receita</th><th>Fontes auditadas</th>
+      </tr></thead>
+      <tbody>
+        <tr>
+          <td class="firm">McKinsey</td>
+          <td>Trocar alavancagem humana por alavancagem de agentes e cobrar por impacto</td>
+          <td><strong>Lilli</strong> (julho de 2023) e modelo federado de criação de agentes; QuantumBlack</td>
+          <td>OpenAI, fundadora das Frontier Alliances (fevereiro de 2026)</td>
+          <td><span class="chip w">⚠︎</span> 40.000 humanos e 25.000 agentes, contra 3.000 em meados de 2024. Lilli acima de 500 mil prompts por mês. Quadro do pico de 45.000 em 2022 para 40.000. Cerca de 25% dos honorários por resultado</td>
+          <td class="num">Estável em<br>US$ 15 a 16 bi</td>
+          <td class="fontes">
+            <a href="https://www.mckinsey.com/capabilities/tech-and-ai/how-we-help-clients/rewiring-the-way-mckinsey-works-with-lilli">Lilli (primária)</a>
+            <a href="https://www.mckinsey.com/about-us/new-at-mckinsey-blog/mckinsey-and-openai-scale-ai-driven-transformations-with-new-frontier-alliance">Frontier Alliance (primária)</a>
+            <a href="https://finance.yahoo.com/news/mckinseys-ceo-breaks-down-ai-100301404.html">Fortune, Sternfels no CES</a>
+            <a href="https://slashdot.org/story/25/12/16/1727251/mckinsey-plots-thousands-of-job-cuts-in-slowdown-for-consulting-industry">Bloomberg, cortes</a>
+          </td>
+        </tr>
+        <tr>
+          <td class="firm">BCG</td>
+          <td>Quem constrói o sistema captura o valor; a IA é a forma da firma, não uma oferta</td>
+          <td><strong>BCG X</strong>, mais de 3.000 especialistas; ferramentas internas Deckster e GENE</td>
+          <td>OpenAI e <strong>Anthropic</strong> (setembro de 2023), alinhamento duplo</td>
+          <td><strong>IA e tecnologia acima de 40% da receita</strong>, reportado. O "25%" que circula tem duas leituras incompatíveis, detalhadas na seção da firma. Preço por resultado é "significativamente menos de um terço" do trabalho total. Quadro cresceu para 33.500</td>
+          <td class="num">US$ 14,4 bi<br><strong>+7,0%</strong></td>
+          <td class="fontes">
+            <a href="https://www.bcg.com/press/23april2026-bcg-revenue-22nd-consecutive-year-growth">Resultados 2025 (primária)</a>
+            <a href="https://www.bcg.com/about/expertise/ai-changing-consulting-and-pricing-models">Schweizer sobre preço (primária)</a>
+            <a href="https://www.anthropic.com/news/anthropic-bcg">Aliança Anthropic (primária)</a>
+            <a href="https://www.bloomberg.com/news/articles/2026-04-23/boston-consulting-group-says-ai-work-brought-25-of-2025-revenue">Bloomberg, IA e receita</a>
+          </td>
+        </tr>
+        <tr>
+          <td class="firm">Bain</td>
+          <td>Ser o canal preferencial da tecnologia, não seu dono</td>
+          <td><strong>Vector</strong> e <strong>Sage</strong>, agente interno sobre modelos da OpenAI</td>
+          <td><strong>OpenAI Elite Partner</strong> (julho de 2026) e investimento na Deployment Company (maio de 2026)</td>
+          <td><span class="chip w">⚠︎</span> tecnologia e IA em torno de 30% do negócio, meta acima de 50%. Dado de dezembro de 2024, sem atualização pública desde então</td>
+          <td class="num">~US$ 6,4 bi<br>estimativa</td>
+          <td class="fontes">
+            <a href="https://www.bain.com/about/media-center/press-releases/2026/bain-company-named-an-openai-elite-partner/">Elite Partner (primária)</a>
+            <a href="https://www.bain.com/about/media-center/press-releases/2026/bain-company-openai-a-new-venture-to-deploy-ai-at-enterprise-scale/">Deployment Company (primária)</a>
+            <a href="https://www.bain.com/about/media-center/press-releases/2024/bain--company-enhances-leadership-of-its-digital-practicesai-insights-and-solutions-and-enterprise-technologyamid-high-client-demand/">Vector e Sage (primária)</a>
+          </td>
+        </tr>
+        <tr>
+          <td class="firm">Deloitte</td>
+          <td>Serviço vira produto: vende o agente por assinatura, não a hora</td>
+          <td><strong>Zora AI</strong> (março de 2025) e Global Agentic Network</td>
+          <td><strong>Anthropic</strong>, Claude para 470.000 funcionários; NVIDIA, Oracle e SAP</td>
+          <td><span class="chip w">⚠︎</span> uso interno em finanças com 25% menos custo e 40% mais produtividade; 15.000 a certificar em Claude. Compromisso de US$ 3 bi até 2030 é promessa, não gasto realizado</td>
+          <td class="num">US$ 70,5 bi<br><strong>+4,8%</strong></td>
+          <td class="fontes">
+            <a href="https://www.deloitte.com/global/en/about/press-room/global-revenue-announcement.html">Receita 2025 (primária)</a>
+            <a href="https://www.prnewswire.com/news-releases/deloitte-unveils-zora-ai-agentic-ai-for-tomorrows-workforce-302404892.html">Zora AI (primária)</a>
+            <a href="https://www.anthropic.com/news/deloitte-anthropic-partnership">Parceria Anthropic (primária)</a>
+            <a href="https://www.cnbc.com/2025/10/06/anthropic-deloitte-enterprise-ai.html">CNBC, maior implantação da Anthropic</a>
+          </td>
+        </tr>
+        <tr>
+          <td class="firm">PwC</td>
+          <td>O gargalo é orquestração, não modelo; vende a camada que junta agentes de fornecedores distintos</td>
+          <td><strong>agent OS</strong> (março de 2025), independente de nuvem, e mais de 120 agentes com Google Cloud</td>
+          <td><strong>OpenAI</strong>, primeira revendedora do ChatGPT Enterprise e maior cliente corporativa</td>
+          <td>Cerca de 5.600 cortes, quadro abaixo de 365.000, meta de mais 100 mil pessoas abandonada. <span class="chip w">⚠︎</span> mais de 315.000 requalificadas em IA</td>
+          <td class="num">US$ 56,9 bi<br><strong>+2,7%</strong></td>
+          <td class="fontes">
+            <a href="https://www.pwc.com/us/en/services/ai/agent-os.html">agent OS (primária)</a>
+            <a href="https://www.pwc.com/us/en/about-us/newsroom/press-releases/pwc-us-uk-accelerating-ai-chatgpt-enterprise-adoption.html">ChatGPT Enterprise (primária)</a>
+            <a href="https://www.cfobrew.com/stories/2025/11/03/pwc-cuts-head-count-amid-slowing-revenue-growth">CFO Brew, cortes</a>
+            <a href="https://www.fortune.com/asia/2024/08/22/pwc-faces-six-month-ban-china-auditing-evergrande">Fortune, suspensão na China</a>
+          </td>
+        </tr>
+        <tr>
+          <td class="firm">EY</td>
+          <td>O fosso é o domínio regulado; agente que erra em fiscal ou risco gera passivo jurídico</td>
+          <td><strong>EY.ai</strong>, EYQ e a Agentic Platform com NVIDIA; plataforma de IA física e o EY.ai Lab</td>
+          <td><strong>NVIDIA</strong>, em desenvolvimento conjunto</td>
+          <td>US$ 1,4 bi no lançamento em 2023, hoje declara mais de US$ 1 bi por ano. <span class="chip w">⚠︎</span> receita de IA 30% maior. <strong>Cerca de 1.000 agentes</strong>, não os 50.000 que circulam, que são do centro na Índia. Quadro de 406.200</td>
+          <td class="num">US$ 53,2 bi<br><strong>+4,0%</strong></td>
+          <td class="fontes">
+            <a href="https://www.ey.com/en_gl/newsroom/2025/10/ey-announces-global-revenue-of-us-53-2b-for-fiscal-year-2025">Receita 2025 (primária)</a>
+            <a href="https://www.ey.com/en_us/newsroom/2025/03/ey-launching-ey-ai-agentic-platform-created-with-nvidia-ai-to-drive-multi-sector-transformation-starting-with-tax-risk-and-finance-domains">Agentic Platform (primária)</a>
+            <a href="https://www.ey.com/en_gl/newsroom/2023/09/ey-announces-launch-of-artificial-intelligence-platform-ey-ai-following-us-1-4b-investment">EY.ai e US$ 1,4 bi (primária)</a>
+          </td>
+        </tr>
+        <tr>
+          <td class="firm">KPMG</td>
+          <td>Um único stack governado vale mais que opcionalidade; confiança é o produto</td>
+          <td><strong>Workbench</strong> (junho de 2025), que alimenta Digital Gateway, Velocity e Clara</td>
+          <td><strong>Microsoft</strong>, com Agent 365 e Copilot em junho de 2026, apostando em stack único</td>
+          <td><span class="chip w">⚠︎</span> cerca de 50 agentes ativos e mil em desenvolvimento. Investimento descrito apenas como multibilionário, sem número aberto. Copilot para os 276.000 da rede</td>
+          <td class="num">US$ 39,8 bi<br><strong>+5,1%</strong></td>
+          <td class="fontes">
+            <a href="https://kpmg.com/xx/en/media/press-releases/2025/06/kpmg-launches-a-multi-agent-ai-platform-transforming-client-delivery-and-ways-of-working-across-the-global-organization.html">Workbench (primária)</a>
+            <a href="https://kpmg.com/xx/en/media/press-releases/2025/12/kpmg-delivers-rise-in-global-revenue.html">Receita 2025 (primária)</a>
+            <a href="https://news.microsoft.com/source/2026/06/09/kpmg-and-microsoft-scale-trusted-enterprise-ai-agents-globally-through-deployment-of-agent-365-and-copilot/">Microsoft, Agent 365 (primária)</a>
+          </td>
+        </tr>
+        <tr>
+          <td class="firm">Accenture</td>
+          <td>Execução em escala é o gargalo; a composição de talento pode ser trocada mais rápido que a demanda muda</td>
+          <td><strong>Reinvention Services</strong> (setembro de 2025), com cinco unidades fundidas; AI Refinery</td>
+          <td><strong>OpenAI</strong> nas Frontier Alliances; NVIDIA, Microsoft e Google</td>
+          <td>IA generativa de US$ 2,7 bi, o triplo do ano anterior, e contratações de US$ 5,9 bi. Reestruturação de US$ 923 mi. Queda líquida de 12.000 no quadro, de 791 mil para 779 mil. Especialistas em IA e dados dobrados para 77 mil</td>
+          <td class="num">Q3 de 2026<br>US$ 18,7 bi<br><strong>+3,0%</strong></td>
+          <td class="fontes">
+            <a href="https://www.investor.accenture.com/~/media/Files/A/accenture-v4/investors/earnings-reports/2026/accenture-3q-fy26-earnings-release.pdf">Resultados Q3 2026 (primária)</a>
+            <a href="https://newsroom.accenture.com/fact-sheet">Fact sheet (primária)</a>
+            <a href="https://www.ciodive.com/news/accenture-generative-ai-revenue-skills-training-data-modernization/761161/">CIO Dive, receita de IA</a>
+            <a href="https://www.cnbc.com/2025/03/20/accenture-is-doges-first-corporate-casualty-as-shares-dive-on-warning-contracts-will-be-cut.html">CNBC, cortes federais</a>
+          </td>
+        </tr>
+        <tr>
+          <td class="firm">Capgemini<br><span style="font-weight:400;color:var(--muted);font-size:12px">comparativo</span></td>
+          <td>A complexidade de implantação agêntica é irredutível e gera demanda estrutural por integrador</td>
+          <td>Portfólio agêntico e ambição 2028, apresentada no Capital Markets Day de maio de 2026</td>
+          <td><strong>OpenAI</strong> nas Frontier Alliances</td>
+          <td>Sem números de IA abertos por segmento</td>
+          <td class="num">não divulgado<br>por segmento</td>
+          <td class="fontes">
+            <a href="https://www.capgemini.com/news/press-releases/2026-capital-markets-day-capgemini-poised-to-capture-the-full-value-of-the-agentic-ai-revolution/">Capital Markets Day 2026 (primária)</a>
+            <a href="https://www.capgemini.com/insights/research-library/ai-agents/">Pesquisa sobre IA agêntica (primária)</a>
+          </td>
+        </tr>
+      </tbody>
+    </table></div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>As nove firmas em detalhe</h2>
+    <p class="sub">Cada aposta vem no formato que a torna testável: o que aposta, do que abre mão, e o que a desmentiria. Uma hipótese que não pode perder não é hipótese, é slogan.</p>
+
+    <div class="firm-block">
+      <div class="firm-head"><h3>McKinsey &amp; Company</h3><span class="firm-tag">Receita estável em US$ 15 a 16 bi · 40.000 pessoas</span></div>
+      <p>Primeira das grandes de estratégia a industrializar IA internamente. O Lilli, de julho de 2023, roda sobre o acervo proprietário da firma. O movimento mais relevante é de arquitetura organizacional: a criação de agentes foi aberta a todos os funcionários, em linguagem natural e com revisão central de risco, em vez de concentrada num time de IA.</p>
+      <p>No CES de janeiro de 2026, Bob Sternfels descreveu a firma como tendo 60 mil pessoas, sendo 40 mil humanas e 25 mil agentes, com paridade esperada até o fim de 2026. Resumiu o efeito como "25 ao quadrado": funções voltadas ao cliente 25% maiores, funções internas 25% menores, com produção dessa área 10% maior. Duas ressalvas: contar agentes como pessoas é escolha retórica, não medida; e o próprio número oscilou conforme o palco, com Sternfels citando 20 mil num podcast e 25 mil no CES, número depois confirmado pela firma como o correto.</p>
+      <div class="note flag"><span class="label">O número mais estrutural do dossiê é o pior sustentado</span>
+        <p>Cerca de um quarto dos honorários globais vem de preço por resultado, segundo Michael Birshan, sócio responsável por Reino Unido, Irlanda e Israel. Mas precificação por performance existe na McKinsey há décadas e nenhuma fonte pública oferece a série histórica. <strong>Sem saber o percentual de 2019, o número de hoje não prova nada sobre IA.</strong></p>
       </div>
-
-      <p class="pull">As firmas <strong>se comportam como quem está sendo substituído</strong>. Ainda não há prova pública de que estejam. E há uma explicação alternativa que elas têm interesse comercial em não oferecer: <em>"cortamos porque a IA nos tornou eficientes"</em> valoriza a firma; <em>"cortamos porque contratamos demais em 2021 e a demanda por deal advisory sumiu com juros a 5%"</em> não valoriza.</p>
-
-      <h3>O que faria a tese passar de plausível a provada</h3>
-      <p>Cinco indicadores que hoje não existem publicamente. São o que vale monitorar:</p>
-      <ol>
-        <li><strong>Queda de day rate ou preço por projeto</strong> em dados de procurement público.</li>
-        <li><strong>Receita por consultor</strong> descolando do headcount de forma sustentada.</li>
-        <li><strong>ARR divulgado</strong> dos produtos de assinatura — hoje nenhuma firma divulga.</li>
-        <li><strong>Mix de senioridade publicado.</strong> A tese da "pirâmide virando ampulheta" é hoje asserção, não dado.</li>
-        <li><strong>Percentual de honorários por resultado com série pré-2022.</strong> Sem baseline, o número atual não prova nada sobre IA.</li>
-      </ol>
-
-      <h3>Os sete insights centrais</h3>
-      <div class="insights">
-        <div class="ins"><div><h4>O que a IA substituiu foi a base da pirâmide, não o topo</h4>
-          <p>Foi automatizado exatamente o trabalho do analista júnior — que era o motor econômico do modelo, não um detalhe operacional. O Lilli, da McKinsey, roda <span class="chip w">⚠︎</span> mais de 500 mil prompts por mês, com ~30% de economia de tempo em pesquisa e síntese. Julgamento, responsabilidade contratual e acesso ao conselho seguem intactos.</p></div></div>
-
-        <div class="ins"><div><h4>O modelo econômico está sendo desmontado por dentro — e chegou ao bolso dos sócios</h4>
-          <p>Se a IA faz o trabalho do júnior, o spread entre custo e taxa desaparece e a hora deixa de ser proxy de valor. Daí a migração para preço por resultado. <strong>A consequência não óbvia:</strong> cobrar por resultado significa receber depois e receber menos se a meta falhar — o que quebra o fluxo de caixa de uma sociedade que distribui quase todo o lucro anualmente.</p>
-          <p><strong>Quando uma sociedade centenária muda como paga seus próprios sócios, não está seguindo tendência — está reconhecendo que o motor financeiro mudou.</strong></p></div></div>
-
-        <div class="ins"><div><h4>As nove convergiram para as mesmas apostas — e a convergência é o achado</h4>
-          <p>Analisando o conteúdo real das apostas, as nove "estratégias distintas" colapsam em quatro: <em>valor migra para quem constrói</em> (BCG, Accenture, Capgemini), <em>confiança e domínio regulado são o fosso</em> (EY, KPMG), <em>serviço vira produto</em> (Deloitte, PwC) — e duas genuinamente singulares: <em>trocar alavancagem humana por agentes e cobrar por impacto</em> (McKinsey) e <em>ser canal, não dono</em> (Bain).</p>
-          <p><strong>Se quase todas apostam na mesma coisa, nenhuma tem vantagem — e o retorno escoa para o fornecedor do modelo, não para elas.</strong></p></div></div>
-
-        <div class="ins"><div><h4>Os laboratórios entraram na consultoria. O fornecedor virou concorrente</h4>
-          <p>Em uma única semana de maio de 2026: a OpenAI lançou a <strong>Deployment Company</strong> (US$ 14 bi de valuation, US$ 4 bi de aporte inicial) e <strong>comprou a Tomoro</strong>, consultoria de IA de ~150 pessoas; a Anthropic criou, com Blackstone, Hellman &amp; Friedman e Goldman Sachs, uma firma de serviços corporativos de US$ 1,5 bi. Ambas operam com <strong>engenheiros embarcados no cliente</strong>, não com consultores.</p>
-          <p>A segmentação é cirúrgica: a OpenAI mirou private equity — onde a <strong>Bain</strong> é líder global; a Anthropic mirou o mid-market — onde a Big Four tem a pior economia unitária.</p></div></div>
-
-        <div class="ins"><div><h4>A defesa da Bain foi comprar a ameaça — e isso não é fosso, é hedge</h4>
-          <p>A Bain não competiu com a OpenAI Deployment Company: <strong>investiu nela</strong>. É o movimento mais revelador do setor inteiro. Comprar cadeira na mesa do próprio desintermediador em potencial é confissão de vulnerabilidade estrutural, não demonstração de força.</p></div></div>
-
-        <div class="ins"><div><h4>O "paradoxo" que o setor repete é infalsificável — a versão útil é uma corrida com prazo</h4>
-          <p>A formulação corrente ("a IA destrói o trabalho de entrada e cria a demanda de saída") absorve qualquer resultado e por isso não informa nada. A versão que vale é <strong>assimétrica no tempo</strong>: a destruição da camada de produção é estrutural e permanente; a criação de demanda de transformação é cíclica e finita — toda onda de adoção exauriu.</p>
-          <p><strong>A pergunta real: a onda dura o suficiente para financiar a reconstrução do modelo antes de passar?</strong></p></div></div>
-
-        <div class="ins"><div><h4>O risco reputacional virou variável estratégica — e já teve seu caso emblemático</h4>
-          <p>Em outubro de 2025 a Deloitte Austrália devolveu a última parcela (~A$ 97 mil) de um contrato de A$ 440 mil com o governo federal, após entregar um relatório com citações e referências fabricadas por IA. Numa indústria cujo ativo é credibilidade, alucinação não é bug técnico: é risco existencial de marca.</p>
-          <p>Isso explica por que EY, KPMG e PwC posicionam governança como <strong>produto</strong> — e levanta a pergunta que ninguém no setor está fazendo: <strong>quem audita a independência de quem vende confiança?</strong></p></div></div>
+      <div class="bet"><div class="hdr">Aposta central · inferência analítica, não declaração da firma</div>
+        <dl>
+          <dt>Aposta</dt><dd>O conhecimento codificado deixou de ser o ativo escasso; julgamento e responsabilidade pelo resultado passaram a ser. Dá para substituir alavancagem humana por agentes, encolher tudo que não fala com o cliente e cobrar por impacto.</dd>
+          <dt>Renuncia a</dt><dd>Previsibilidade de caixa, já que receita por resultado é diferida e condicional. Foi o que forçou mexer na remuneração dos sócios.</dd>
+          <dt>Erraria se</dt><dd>Até 2028 o percentual por resultado não subir acima do patamar anterior a 2022, revelando que a mudança era retórica; ou se a erosão da base júnior comprometer a formação de sócios.</dd>
+        </dl>
       </div>
+      <p class="src"><span class="label">Fontes</span>
+        <a href="https://www.mckinsey.com/capabilities/tech-and-ai/how-we-help-clients/rewiring-the-way-mckinsey-works-with-lilli">Lilli (primária)</a> ·
+        <a href="https://www.mckinsey.com/capabilities/tech-and-ai/our-insights/what-mckinsey-learned-while-creating-its-generative-ai-platform">Criação da plataforma (primária)</a> ·
+        <a href="https://www.mckinsey.com/about-us/new-at-mckinsey-blog/mckinsey-and-openai-scale-ai-driven-transformations-with-new-frontier-alliance">Frontier Alliance (primária)</a> ·
+        <a href="https://finance.yahoo.com/news/mckinseys-ceo-breaks-down-ai-100301404.html">Fortune, Sternfels no CES</a> ·
+        <a href="https://fortune.com/2026/01/14/how-to-get-hired-at-mckinsey-ai-tools-liberal-arts-creativity/">Fortune, mudança no recrutamento</a>
+      </p>
+    </div>
+
+    <div class="firm-block">
+      <div class="firm-head"><h3>Boston Consulting Group</h3><span class="firm-tag">US$ 14,4 bi · +7,0% · 22º ano de crescimento</span></div>
+      <p>É a firma que foi mais longe na conversão de IA em receita. No release de 23 de abril de 2026 reportou US$ 14,4 bilhões em 2025, 7% acima dos US$ 13,5 bilhões de 2024. O veículo é o BCG X, com mais de 3.000 especialistas em construção e design, resultado da fusão de BCG GAMMA, Digital Ventures e Platinion. A tese é explícita: não recomendar a transformação, construir o sistema.</p>
+      <div class="note flag"><span class="label">O número de maior risco deste dossiê</span>
+        <p>O release primário diz que serviços focados em IA e tecnologia representam <strong>mais de 40% da receita total, impulsionados por 25% de crescimento ano a ano</strong> em serviços de IA. A Bloomberg noticiou o mesmo 25% como <strong>participação da IA na receita</strong>. As duas leituras são incompatíveis: uma diz que a IA cresceu 25%, a outra que a IA é 25% do faturamento. O valor de US$ 3,6 bilhões que circula é aritmética derivada da segunda leitura e não é cifra reportada por ninguém.</p>
+      </div>
+      <p>Em preço, a BCG é mais transparente que as concorrentes. Schweizer detalha que três quartos dos maiores casos de IA já têm arranjo de honorário variável, mas que o modelo por resultado representa "significativamente menos de um terço" do trabalho total. É a única quantificação pública e honesta do fenômeno em todo o setor, e serve de calibragem para o número da McKinsey.</p>
+      <p>Também é das poucas com aliança relevante nos dois lados: Anthropic desde setembro de 2023 e fundadora das Frontier Alliances da OpenAI. Aposta deliberada de neutralidade de fornecedor. E, ao contrário das demais, <strong>cresceu o quadro</strong>, de cerca de 33.000 para 33.500 pessoas, o que enfraquece a leitura de que a IA impõe encolhimento ao setor inteiro.</p>
+      <div class="bet"><div class="hdr">Aposta central · inferência</div>
+        <dl>
+          <dt>Aposta</dt><dd>A camada de construção corporativa continuará escassa e cara o bastante para sustentar 3.000 especialistas com custo de consultoria, mesmo com os laboratórios lançando ferramental que barateia construir.</dd>
+          <dt>Renuncia a</dt><dd>Leveza de estrutura, já que carrega custo de engenharia que uma firma de conselho puro não tem.</dd>
+          <dt>Erraria se</dt><dd>Até 2028 o custo de construir sistemas agênticos cair a ponto de o cliente internalizar a obra, deixando à BCG apenas a camada de conselho que ela mesma declara comoditizada. Indicador observável: BCG X crescendo mais devagar que a receita total.</dd>
+        </dl>
+      </div>
+      <p class="src"><span class="label">Fontes</span>
+        <a href="https://www.bcg.com/press/23april2026-bcg-revenue-22nd-consecutive-year-growth">Resultados 2025 (primária)</a> ·
+        <a href="https://www.bcg.com/about/expertise/ai-changing-consulting-and-pricing-models">Schweizer sobre preço (primária)</a> ·
+        <a href="https://www.bcg.com/about/partner-ecosystem/openai">Parceria OpenAI (primária)</a> ·
+        <a href="https://www.anthropic.com/news/anthropic-bcg">Aliança Anthropic (primária)</a> ·
+        <a href="https://www.bloomberg.com/news/articles/2026-04-23/boston-consulting-group-says-ai-work-brought-25-of-2025-revenue">Bloomberg, IA e receita</a>
+      </p>
+    </div>
+
+    <div class="firm-block">
+      <div class="firm-head"><h3>Bain &amp; Company</h3><span class="firm-tag">OpenAI Elite Partner · investidora na Deployment Company</span></div>
+      <p>Escolheu profundidade de aliança em vez de amplitude de portfólio. Em vez de construir uma plataforma agêntica própria vendável, apostou em ser o parceiro de implantação preferencial de um laboratório de fronteira. A aliança global de serviços com a OpenAI foi anunciada em fevereiro de 2023, expandida em outubro de 2024 e escalou em dois movimentos: o investimento na Deployment Company em 11 de maio de 2026 e a nomeação como Elite Partner em 20 de julho de 2026.</p>
+      <p>Internamente o núcleo é o Sage, plataforma de agentes de informação sobre modelos da OpenAI, com o Bain Vector como braço de entrega digital. Também formalizou parceria com Andrew Ng em julho de 2025 e, em janeiro de 2026, com sete fundos de capital de risco.</p>
+      <p><strong>A leitura crítica que a própria Bain não faz:</strong> investir na Deployment Company é comprar cadeira na mesa de um potencial desintermediador que mira exatamente o segmento onde a Bain lidera. Isso é proteção, não vantagem competitiva.</p>
+      <div class="bet"><div class="hdr">Aposta central · inferência</div>
+        <dl>
+          <dt>Aposta</dt><dd>O laboratório de fronteira terá a mão mais forte na camada de implantação, e a melhor posição disponível para uma consultoria é a de sócia minoritária do disruptor, ancorada num nicho onde a relação já é dominante.</dd>
+          <dt>Renuncia a</dt><dd>Independência tecnológica e a qualquer chance de capturar margem de plataforma.</dd>
+          <dt>Erraria se</dt><dd>Até 2028 a Deployment Company passar a contratar direto no cliente de private equity, momento em que o canal vira intermediário dispensável e a participação minoritária não compensa a receita perdida.</dd>
+        </dl>
+      </div>
+      <p class="src"><span class="label">Fontes</span>
+        <a href="https://www.bain.com/about/media-center/press-releases/2026/bain-company-named-an-openai-elite-partner/">Elite Partner (primária)</a> ·
+        <a href="https://www.bain.com/about/media-center/press-releases/2026/bain-company-openai-a-new-venture-to-deploy-ai-at-enterprise-scale/">Deployment Company (primária)</a> ·
+        <a href="https://www.bain.com/about/partnerships-alliance-ecosystem/openai-alliance/">Aliança OpenAI (primária)</a> ·
+        <a href="https://www.bain.com/about/media-center/press-releases/2024/bain--company-enhances-leadership-of-its-digital-practicesai-insights-and-solutions-and-enterprise-technologyamid-high-client-demand/">Vector e Sage (primária)</a>
+      </p>
+    </div>
+
+    <div class="firm-block">
+      <div class="firm-head"><h3>Deloitte</h3><span class="firm-tag">US$ 70,5 bi · +4,8% · primeira acima de US$ 70 bi</span></div>
+      <p>Foi a mais longe na conversão de serviço em produto. Em março de 2025 lançou a Zora AI, plataforma agêntica com agentes prontos para finanças, capital humano, cadeia de suprimentos, compras, vendas e atendimento, construída sobre o stack da NVIDIA e vendida por assinatura em nuvem. A firma a chama de seu primeiro negócio de produto de IA agêntica, o que é declaração de mudança de categoria. Implantou a versão de finanças na própria operação, reportando 25% menos custo e 40% mais produtividade.</p>
+      <p>Em outubro de 2025 levou o Claude a mais de 470.000 funcionários em 150 países, a maior implantação corporativa já feita pela Anthropic, com centro de excelência dedicado e certificação de 15.000 profissionais.</p>
+      <div class="note flag"><span class="label">O contraponto crítico</span>
+        <p>Em outubro de 2025 a Deloitte Austrália devolveu a última parcela, cerca de A$ 97 mil, de um contrato de A$ 440 mil com o Departamento de Emprego e Relações de Trabalho. Boa parte da imprensa noticiou como reembolso de US$ 290 mil, mas esse é o valor do contrato, não do que foi devolvido. O relatório tinha notas de rodapé incorretas, referências inexistentes e citações fabricadas, incluindo uma atribuída a um juiz federal.</p>
+      </div>
+      <div class="bet"><div class="hdr">Aposta central · inferência</div>
+        <dl>
+          <dt>Aposta</dt><dd>Se o agente executa a tarefa, o produto é o agente. A escala de 470 mil pessoas permite amortizar plataforma e virar empresa de produto, e o diferencial não será o modelo, será a garantia de que ele não erra em contexto regulado.</dd>
+          <dt>Renuncia a</dt><dd>Margem de serviço no curto prazo e ao controle sobre o próprio stack, dependendo de NVIDIA, Anthropic, Oracle e SAP.</dd>
+          <dt>Erraria se</dt><dd>Até 2028 a Zora seguir sem nenhum número de receita recorrente divulgado, sinal de que a empresa de produto é reposicionamento de marca sobre um negócio que continua sendo de horas.</dd>
+        </dl>
+      </div>
+      <p class="src"><span class="label">Fontes</span>
+        <a href="https://www.deloitte.com/global/en/about/press-room/global-revenue-announcement.html">Receita 2025 (primária)</a> ·
+        <a href="https://www.prnewswire.com/news-releases/deloitte-unveils-zora-ai-agentic-ai-for-tomorrows-workforce-302404892.html">Zora AI (primária)</a> ·
+        <a href="https://www.anthropic.com/news/deloitte-anthropic-partnership">Parceria Anthropic (primária)</a> ·
+        <a href="https://www.cnbc.com/2025/10/06/anthropic-deloitte-enterprise-ai.html">CNBC, maior implantação</a> ·
+        <a href="https://fortune.com/2025/10/07/deloitte-ai-australia-government-report-hallucinations-technology-290000-refund">Fortune, reembolso na Austrália</a> ·
+        <a href="https://oecd.ai/en/incidents/2025-10-05-be45">OECD.AI, registro do incidente</a>
+      </p>
+    </div>
+
+    <div class="firm-block">
+      <div class="firm-head"><h3>PwC</h3><span class="firm-tag">US$ 56,9 bi · +2,7% · terceiro ano de desaceleração</span></div>
+      <p>Apostou numa tese diferenciada: o gargalo não é o modelo, é a orquestração. Empresas terão agentes de dez fornecedores e ninguém que os faça trabalhar juntos com governança. O produto dessa tese é o agent OS, de março de 2025, independente de nuvem e com mais de 120 agentes desenvolvidos com o Google Cloud. Antes disso, em maio de 2024, a firma virou a primeira revendedora do ChatGPT Enterprise e a maior cliente corporativa da OpenAI, com implantação para mais de 100.000 funcionários nos Estados Unidos e no Reino Unido.</p>
+      <p>O lado defensivo é severo. Crescimento de apenas 2,7% em moeda local, o pior da Big Four, cerca de 5.600 cortes na primeira redução global desde 2010, quadro abaixo de 365.000 e abandono formal da meta de mais 100.000 pessoas até 2026.</p>
+      <div class="note flag"><span class="label">A causa concorrente que muda a leitura</span>
+        <p>A desaceleração da PwC não pode ser atribuída à IA sem antes descontar a China. Em setembro de 2024 as autoridades impuseram suspensão de seis meses à PwC Zhong Tian e multa de cerca de US$ 62 milhões pelo caso Evergrande, seguidas de mais US$ 166 milhões em Hong Kong em abril de 2026, com perda documentada de clientes. O Bank of China migrou para a EY.</p>
+      </div>
+      <div class="bet"><div class="hdr">Aposta central · inferência</div>
+        <dl>
+          <dt>Aposta</dt><dd>A camada de valor não é o modelo nem o agente individual, é a orquestração governada entre agentes de fornecedores distintos. Ser independente de nuvem e de modelo é vantagem competitiva, não indecisão.</dd>
+          <dt>Renuncia a</dt><dd>Profundidade de integração com qualquer stack específico, e ao crescimento por quadro de pessoal.</dd>
+          <dt>Erraria se</dt><dd>Até 2028 os próprios laboratórios ou provedores de nuvem resolverem a interoperabilidade entre agentes por padrão, momento em que a camada de orquestração vira infraestrutura comum, sem prêmio de consultoria.</dd>
+        </dl>
+      </div>
+      <p class="src"><span class="label">Fontes</span>
+        <a href="https://www.pwc.com/us/en/services/ai/agent-os.html">agent OS (primária)</a> ·
+        <a href="https://www.pwc.com/us/en/about-us/newsroom/press-releases/pwc-launches-ai-agent-operating-system-enterprises.html">Lançamento do agent OS (primária)</a> ·
+        <a href="https://www.pwc.com/us/en/about-us/newsroom/press-releases/pwc-us-uk-accelerating-ai-chatgpt-enterprise-adoption.html">ChatGPT Enterprise (primária)</a> ·
+        <a href="https://www.cfobrew.com/stories/2025/11/03/pwc-cuts-head-count-amid-slowing-revenue-growth">CFO Brew, cortes</a> ·
+        <a href="https://www.fortune.com/asia/2024/08/22/pwc-faces-six-month-ban-china-auditing-evergrande">Fortune, suspensão na China</a> ·
+        <a href="https://finance.yahoo.com/markets/stocks/articles/hong-kong-regulators-fine-pwc-124621007.html">Multa em Hong Kong</a>
+      </p>
+    </div>
+
+    <div class="firm-block">
+      <div class="firm-head"><h3>EY</h3><span class="firm-tag">US$ 53,2 bi · +4,0% · cerca de 406.200 pessoas</span></div>
+      <p>Primeira Big Four a fazer aposta de capital declarada e nomeada. Em setembro de 2023 lançou a EY.ai após investimento de US$ 1,4 bilhão, junto com o EYQ, modelo de linguagem interno. A aceleração veio em 2025, com a Agentic Platform desenvolvida com a NVIDIA em março, as soluções de gestão de risco em junho e, em dezembro, uma plataforma de IA física, a abertura do EY.ai Lab e a criação de liderança global de robótica.</p>
+      <p>A escolha do ponto de partida não é acidental. Começar por fiscal, risco e auditoria, e não por estratégia ou marketing, coloca a firma em domínios onde o erro de um agente tem consequência jurídica. Isso os torna difíceis de comoditizar por um modelo genérico e é exatamente onde a marca EY já tem licença para operar.</p>
+      <div class="note flag"><span class="label">Correção relevante sobre o número de agentes</span>
+        <p>Circula amplamente a cifra de 50.000 agentes associada ao ano fiscal de 2025, e ela está fora de contexto. O número desse exercício é de cerca de 1.000 agentes em desenvolvimento ou produção. Os 50.000 vêm de um anúncio separado, de 2026, do centro global de serviços da EY em Bengaluru, são agentes já implantados naquela operação e vêm com meta de 100.000 até 2028. Misturar os dois infla a aparência de escala em cinquenta vezes.</p>
+      </div>
+      <div class="bet"><div class="hdr">Aposta central · inferência</div>
+        <dl>
+          <dt>Aposta</dt><dd>O fosso não é capacidade de raciocínio, é responsabilidade profissional em domínio regulado. Agentes verticalizados em fiscal, risco e auditoria são defensáveis por regulação, não por tecnologia.</dd>
+          <dt>Renuncia a</dt><dd>Velocidade e tamanho de mercado, já que o regulado é lento e menor que o horizontal.</dd>
+          <dt>Erraria se</dt><dd>Até 2028 reguladores admitirem atestação automatizada sem intermediário licenciado, ou se a pressão sobre o conflito entre consultoria e auditoria forçar separação estrutural.</dd>
+        </dl>
+      </div>
+      <p class="src"><span class="label">Fontes</span>
+        <a href="https://www.ey.com/en_gl/newsroom/2025/10/ey-announces-global-revenue-of-us-53-2b-for-fiscal-year-2025">Receita 2025 (primária)</a> ·
+        <a href="https://www.ey.com/en_gl/newsroom/2023/09/ey-announces-launch-of-artificial-intelligence-platform-ey-ai-following-us-1-4b-investment">EY.ai e o investimento (primária)</a> ·
+        <a href="https://www.ey.com/en_us/newsroom/2025/03/ey-launching-ey-ai-agentic-platform-created-with-nvidia-ai-to-drive-multi-sector-transformation-starting-with-tax-risk-and-finance-domains">Agentic Platform com NVIDIA (primária)</a> ·
+        <a href="https://www.ey.com/en_gl/newsroom/2025/12/ey-announces-rollout-of-new-physical-ai-platform-opening-of-ey-ai-lab-and-ey-global-robotics-and-physical-ai-leader-appointment">IA física e EY.ai Lab (primária)</a>
+      </p>
+    </div>
+
+    <div class="firm-block">
+      <div class="firm-head"><h3>KPMG</h3><span class="firm-tag">US$ 39,8 bi · +5,1% · melhor crescimento da Big Four</span></div>
+      <p>Apostou em consolidação. Em junho de 2025 lançou o Workbench, sua plataforma de IA única e fundacional, construída sobre o Azure AI Foundry, com comunicação entre agentes. O ponto decisivo é que o Workbench não é produto separado: é a fundação que alimenta as três plataformas de entrega ao cliente, Digital Gateway em impostos, Velocity em consultoria e Clara em auditoria. A KPMG não colocou IA ao lado da entrega, recolocou a entrega inteira sobre um trilho único e governado.</p>
+      <p>Em junho de 2026 aprofundou a aposta em stack único de fornecedor com a Microsoft, escalando agentes via Agent 365 e levando o Copilot aos 276.000 profissionais da rede. É a escolha oposta à da PwC, que é independente de fornecedor, e à da BCG, que mantém alinhamento duplo.</p>
+      <div class="bet"><div class="hdr">Aposta central · inferência</div>
+        <dl>
+          <dt>Aposta</dt><dd>Vale trocar opcionalidade por governança. Um único stack sobre o qual toda a entrega roda é mais defensável, e mais auditável, que um portfólio independente com dezenas de pilotos.</dd>
+          <dt>Renuncia a</dt><dd>Poder de barganha com a Microsoft e à capacidade de trocar de modelo se o stack ficar para trás.</dd>
+          <dt>Erraria se</dt><dd>Até 2028 o diferencial de capacidade entre modelos abrir a ponto de a dependência custar contratos, ou se clientes passarem a exigir múltiplos modelos por política própria.</dd>
+        </dl>
+      </div>
+      <p class="src"><span class="label">Fontes</span>
+        <a href="https://kpmg.com/xx/en/media/press-releases/2025/06/kpmg-launches-a-multi-agent-ai-platform-transforming-client-delivery-and-ways-of-working-across-the-global-organization.html">Workbench (primária)</a> ·
+        <a href="https://kpmg.com/xx/en/what-we-do/services/ai/agentic-ai-platform.html">Plataforma agêntica (primária)</a> ·
+        <a href="https://kpmg.com/xx/en/media/press-releases/2025/12/kpmg-delivers-rise-in-global-revenue.html">Receita 2025 (primária)</a> ·
+        <a href="https://news.microsoft.com/source/2026/06/09/kpmg-and-microsoft-scale-trusted-enterprise-ai-agents-globally-through-deployment-of-agent-365-and-copilot/">Microsoft, Agent 365 e Copilot (primária)</a>
+      </p>
+    </div>
+
+    <div class="firm-block">
+      <div class="firm-head"><h3>Accenture</h3><span class="firm-tag">Única de capital aberto · IA generativa de US$ 2,7 bi</span></div>
+      <p>Fez o reposicionamento mais radical em estrutura organizacional do grupo. Em setembro de 2025 fundiu cinco unidades de negócio historicamente separadas numa única estrutura, a Reinvention Services, com encargo de reestruturação que chegou a US$ 923 milhões. É o desmonte de cinco décadas de arquitetura organizacional.</p>
+      <p>Por ser a única de capital aberto, tem os números de IA mais concretos do setor. No exercício de 2025, a receita de IA generativa e agêntica triplicou para US$ 2,7 bilhões e as contratações quase dobraram para US$ 5,9 bilhões. Ao mesmo tempo, dobrou o contingente de especialistas em IA e dados para 77 mil.</p>
+      <p>Julie Sweet foi direta ao explicar a troca de composição de talento: a firma está "saindo em prazo comprimido de pessoas nas quais, pela nossa experiência, a requalificação não é um caminho viável para as competências de que precisamos". Ao mesmo tempo sinalizou aumentar o quadro total no ano seguinte. Não é encolhimento, é substituição de perfil.</p>
+      <div class="note flag"><span class="label">Duas ressalvas de precisão</span>
+        <p>O dado noticiado como 11.000 demissões em três meses é, na origem, uma queda líquida de quadro de cerca de 791.000 para 779.000 entre maio e agosto de 2025. Queda líquida não é o mesmo que demissões dirigidas.</p>
+        <p>E parte relevante da desaceleração é política de compras federais, não IA: a Accenture Federal Services representava 8% da receita global, e em março de 2025 o governo americano mandou todas as agências revisarem contratos com as dez maiores consultorias. A ação caiu 7,3% no dia.</p>
+      </div>
+      <div class="bet"><div class="hdr">Aposta central · inferência</div>
+        <dl>
+          <dt>Aposta</dt><dd>Estratégia nunca foi o gargalo, execução em escala é. E a composição de talento pode ser trocada mais rápido do que a demanda muda.</dd>
+          <dt>Renuncia a</dt><dd>Margem de curto prazo, com cerca de US$ 900 milhões de encargo, e à lealdade da própria base, por conta da requalificação compulsória.</dd>
+          <dt>Erraria se</dt><dd>As contratações continuarem caindo enquanto a receita de IA generativa cresce, sinal de que a IA está canibalizando contrato tradicional em vez de somar. Já há sinal nessa direção, com contratações 3% menores em moeda local no terceiro trimestre.</dd>
+        </dl>
+      </div>
+      <p class="src"><span class="label">Fontes</span>
+        <a href="https://www.investor.accenture.com/~/media/Files/A/accenture-v4/investors/earnings-reports/2026/accenture-3q-fy26-earnings-release.pdf">Resultados Q3 2026 (primária)</a> ·
+        <a href="https://newsroom.accenture.com/fact-sheet">Fact sheet (primária)</a> ·
+        <a href="https://www.ciodive.com/news/accenture-generative-ai-revenue-skills-training-data-modernization/761161/">CIO Dive, receita de IA</a> ·
+        <a href="https://fortune.com/2026/04/29/accenture-ceo-julie-sweet-ai-restructuring-transformation/">Fortune, Julie Sweet e a reestruturação</a> ·
+        <a href="https://www.cnbc.com/2025/03/20/accenture-is-doges-first-corporate-casualty-as-shares-dive-on-warning-contracts-will-be-cut.html">CNBC, cortes federais</a>
+      </p>
+    </div>
+
+    <div class="firm-block">
+      <div class="firm-head"><h3>Capgemini</h3><span class="firm-tag">Comparativo de referência</span></div>
+      <p>Incluída porque completa o mapa das alianças de fronteira e é o caso mais explícito de reposicionamento de tese corporativa inteira em torno de IA agêntica. No Capital Markets Day de 27 de maio de 2026 apresentou direção estratégica e ambição financeira para 2028, ancoradas em fechar a lacuna entre as promessas da IA agêntica e valor de negócio tangível.</p>
+      <p>O presidente Aiman Ezzat resumiu a tese: "implantar IA agêntica através da empresa representa um nível sem precedentes de complexidade. É uma revolução empresarial, não uma implantação de tecnologia."</p>
+      <div class="bet"><div class="hdr">Aposta central · inferência</div>
+        <dl>
+          <dt>Aposta</dt><dd>A complexidade de implantação agêntica em escala é irredutível, não cai com a maturação do ferramental, e por isso gera demanda estrutural, não cíclica, por integrador.</dd>
+          <dt>Renuncia a</dt><dd>Posicionamento de alto valor unitário, competindo em escala e execução em vez de prêmio de conselho.</dd>
+          <dt>Erraria se</dt><dd>Até 2028 a curva de custo de implantação cair como caiu a de nuvem entre 2014 e 2020, transformando o integrador em fornecedor comum de baixo valor unitário.</dd>
+        </dl>
+      </div>
+      <p class="src"><span class="label">Fontes</span>
+        <a href="https://www.capgemini.com/news/press-releases/2026-capital-markets-day-capgemini-poised-to-capture-the-full-value-of-the-agentic-ai-revolution/">Capital Markets Day 2026 (primária)</a> ·
+        <a href="https://www.capgemini.com/insights/research-library/ai-agents/">Pesquisa sobre IA agêntica (primária)</a>
+      </p>
     </div>
   </div>
 </section>
 
-<!-- 02 -->
-<section id="tabela">
+<section>
   <div class="wrap">
-    <div class="shead"><div class="snum">02</div><div>
-      <h2>Visão 360</h2>
-      <p class="sub">Anos fiscais diferem entre firmas. Onde disponível, o crescimento está padronizado em moeda local para permitir comparação like-for-like.</p>
-    </div></div>
-    <div class="body">
-      <div class="scroller"><table>
-        <caption>As nove firmas — aposta, plataforma, aliança e modelo econômico</caption>
-        <thead><tr>
-          <th>Firma</th><th>Aposta central <span style="text-transform:none;letter-spacing:0">(inferência)</span></th><th>Plataforma / produto</th><th>Aliança de fronteira</th><th>Números-chave</th><th>Receita</th><th>Mudança de modelo</th>
-        </tr></thead>
-        <tbody>
-          <tr>
-            <td class="firm">McKinsey</td>
-            <td>Trocar alavancagem humana por alavancagem de agentes e cobrar por impacto</td>
-            <td><strong>Lilli</strong> (jul/2023) + modelo federado de criação de agentes; QuantumBlack</td>
-            <td>OpenAI — fundadora das <strong>Frontier Alliances</strong> (fev/2026)</td>
-            <td><span class="chip w">⚠︎</span> 40.000 humanos + ~25.000 agentes (eram ~3.000 em meados de 2024); headcount 45k (pico 2022) → 40k</td>
-            <td class="num">Platô<br>US$ 15–16 bi</td>
-            <td><strong>~25% dos honorários por resultado</strong> (sem série histórica); reforma da remuneração de sócios</td>
-          </tr>
-          <tr>
-            <td class="firm">BCG</td>
-            <td>Quem constrói o sistema captura o valor — a IA é a forma da firma, não uma oferta</td>
-            <td><strong>BCG X</strong> (&gt;3.000 especialistas); Deckster, GENE</td>
-            <td>OpenAI <strong>+ Anthropic</strong> (set/2023) — alinhamento duplo</td>
-            <td><strong>IA + tech &gt; 40% da receita</strong>; o "25%" tem duas leituras <a href="#leitura">(§00)</a></td>
-            <td class="num">US$ 14,4 bi<br><strong>+7,0%</strong></td>
-            <td>3/4 dos maiores casos de IA com fee variável; outcome-based ainda é "significativamente menos de um terço" do total</td>
-          </tr>
-          <tr>
-            <td class="firm">Bain</td>
-            <td>Ser o canal preferencial da tecnologia, não seu dono</td>
-            <td><strong>Vector</strong> + <strong>Sage</strong> (agente interno sobre modelos OpenAI)</td>
-            <td><strong>OpenAI Elite Partner</strong> (jul/2026) + investimento na <strong>Deployment Company</strong> (mai/2026)</td>
-            <td><span class="chip w">⚠︎</span> tech/IA ≈ 30% do negócio, meta &gt;50% — <strong>dado de dez/2024</strong>, sem atualização desde</td>
-            <td class="num">~US$ 6,4 bi<br><span style="color:var(--muted)">estimativa</span></td>
-            <td>Aposta em deployment; private equity como nicho defensável</td>
-          </tr>
-          <tr>
-            <td class="firm">Deloitte</td>
-            <td>Serviço vira produto: vendemos o agente por assinatura, não a hora</td>
-            <td><strong>Zora AI</strong> (mar/2025) + Global Agentic Network</td>
-            <td><strong>Anthropic</strong> — Claude para 470.000 funcionários + NVIDIA, Oracle, SAP</td>
-            <td><span class="chip w">⚠︎</span> uso interno em finanças: −25% custo, +40% produtividade; <em>compromisso</em> de &gt;US$ 3 bi até FY2030</td>
-            <td class="num">US$ 70,5 bi<br><strong>+4,8%</strong></td>
-            <td>Assinatura em nuvem para agentes</td>
-          </tr>
-          <tr>
-            <td class="firm">PwC</td>
-            <td>O gargalo é orquestração, não modelo — vendemos a camada que junta agentes de fornecedores distintos</td>
-            <td><strong>agent OS</strong> (mar/2025, cloud-agnóstico) + &gt;120 agentes com Google Cloud</td>
-            <td><strong>OpenAI</strong> — 1ª revendedora do ChatGPT Enterprise e maior cliente corporativa</td>
-            <td>~5.600 cortes; headcount &lt;365.000; meta de +100 mil <strong>abandonada</strong></td>
-            <td class="num">US$ 56,9 bi<br><strong>+2,7%</strong></td>
-            <td>Reestruturação global; fim do crescimento por headcount</td>
-          </tr>
-          <tr>
-            <td class="firm">EY</td>
-            <td>O fosso é o domínio regulado — agente que erra em fiscal ou risco gera passivo jurídico</td>
-            <td><strong>EY.ai</strong> + EYQ + Agentic Platform com NVIDIA; IA física e EY.ai Lab</td>
-            <td><strong>NVIDIA</strong> (co-desenvolvimento)</td>
-            <td>US$ 1,4 bi no lançamento, hoje declara &gt;US$ 1 bi/ano; <strong>~1.000 agentes</strong> em dev/produção (FY2025)</td>
-            <td class="num">US$ 53,2 bi<br><strong>+4,0%</strong></td>
-            <td>Estratégia "All in"; corte de camada de gestão</td>
-          </tr>
-          <tr>
-            <td class="firm">KPMG</td>
-            <td>Um único stack governado vale mais que opcionalidade — confiança é o produto</td>
-            <td><strong>Workbench</strong> (jun/2025); alimenta Digital Gateway, Velocity e Clara</td>
-            <td><strong>Microsoft</strong> (Agent 365 + Copilot, jun/2026) — stack único</td>
-            <td><span class="chip w">⚠︎</span> ~50 agentes ativos, ~1.000 "em desenvolvimento"; investimento "multibilionário"</td>
-            <td class="num">US$ 39,8 bi<br><strong>+5,1%</strong></td>
-            <td>Consolidação da entrega num trilho único</td>
-          </tr>
-          <tr>
-            <td class="firm">Accenture</td>
-            <td>Execução em escala é o gargalo; a composição de talento pode ser trocada mais rápido que a demanda</td>
-            <td><strong>Reinvention Services</strong> (set/2025): 5 unidades fundidas; AI Refinery</td>
-            <td><strong>OpenAI</strong> (Frontier Alliances) + NVIDIA, Microsoft, Google</td>
-            <td>GenAI US$ 2,7 bi (3×) e bookings US$ 5,9 bi (FY2025); reestruturação US$ 923 mi; queda líquida de ~12.000 no headcount</td>
-            <td class="num">Q3 FY26<br>US$ 18,7 bi<br><strong>+3,0%</strong></td>
-            <td>Requalificação compulsória; quem não é requalificável sai</td>
-          </tr>
-          <tr>
-            <td class="firm">Capgemini<br><span style="font-weight:400;color:var(--muted);font-size:12px">comparativo</span></td>
-            <td>A complexidade de implantação agêntica é irredutível e gera demanda estrutural por integrador</td>
-            <td>Portfólio agêntico; ambição 2028 (Capital Markets Day, mai/2026)</td>
-            <td><strong>OpenAI</strong> (Frontier Alliances)</td>
-            <td>—</td>
-            <td class="num">—</td>
-            <td>Parceiro de transformação ponta a ponta</td>
-          </tr>
-        </tbody>
-      </table></div>
+    <h2>O que isso significa no Brasil</h2>
+    <p class="sub">O mercado brasileiro está no mesmo movimento, com economia diferente. Três dimensões importam para quem compra ou vende consultoria aqui.</p>
 
-      <h3>Onde cada uma se posicionou</h3>
-      <p>Duas dimensões observáveis, em vez de rótulos de "estágio" sem régua: <strong>controle da tecnologia</strong> (revende o modelo de terceiro <em>versus</em> plataforma e IP próprios) e <strong>camada capturada</strong> (recomenda <em>versus</em> constrói, roda e responde pelo resultado).</p>
-
-      <figure>
-        <div class="fig-title">Mapa de posicionamento — nove firmas em duas dimensões</div>
-        <div class="fig-scroll">
-        <svg viewBox="0 0 660 440" role="img" aria-label="Mapa de posicionamento: eixo horizontal de canal a proprietário, eixo vertical de conselho a operação. Bain, PwC e Capgemini no lado canal; Deloitte, EY e KPMG no lado proprietário; BCG X e Accenture no extremo operação; McKinsey no centro.">
-          <defs>
-            <marker id="ar" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 Z" fill="currentColor"/></marker>
-          </defs>
-          <g color="var(--rule-strong)">
-            <line x1="80" y1="395" x2="625" y2="395" stroke="currentColor" stroke-width="1.5" marker-end="url(#ar)"/>
-            <line x1="80" y1="395" x2="80" y2="30" stroke="currentColor" stroke-width="1.5" marker-end="url(#ar)"/>
-          </g>
-          <g stroke="var(--rule)" stroke-width="1" stroke-dasharray="3 4">
-            <line x1="350" y1="40" x2="350" y2="395"/>
-            <line x1="80" y1="222" x2="615" y2="222"/>
-          </g>
-          <g font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600" fill="var(--muted)" letter-spacing="0.9">
-            <text x="92" y="418">CANAL</text>
-            <text x="615" y="418" text-anchor="end">PROPRIETÁRIO</text>
-            <text x="350" y="418" text-anchor="middle" fill="var(--rule-strong)">CONTROLE DA TECNOLOGIA</text>
-            <text x="-215" y="18" transform="rotate(-90)" text-anchor="middle" fill="var(--rule-strong)">CAMADA CAPTURADA</text>
-            <text x="-52" y="18" transform="rotate(-90)" text-anchor="end">OPERAÇÃO</text>
-            <text x="-392" y="18" transform="rotate(-90)" text-anchor="start">CONSELHO</text>
-          </g>
-          <g font-family="IBM Plex Sans, sans-serif" font-size="13.5" font-weight="600" fill="var(--ink)">
-            <circle cx="150" cy="205" r="6" fill="var(--bar)"/><text x="163" y="209">Bain</text>
-            <circle cx="255" cy="152" r="6" fill="var(--bar)"/><text x="268" y="156">PwC</text>
-            <circle cx="172" cy="106" r="6" fill="var(--bar)"/><text x="185" y="110">Capgemini</text>
-            <circle cx="305" cy="78" r="6" fill="var(--bar)"/><text x="318" y="82">Accenture</text>
-            <circle cx="412" cy="66" r="6" fill="var(--bar)"/><text x="425" y="70">BCG X</text>
-            <circle cx="448" cy="118" r="6" fill="var(--bar)"/><text x="461" y="122">Deloitte</text>
-            <circle cx="490" cy="168" r="6" fill="var(--bar)"/><text x="503" y="172">KPMG</text>
-            <circle cx="546" cy="212" r="6" fill="var(--bar)"/><text x="559" y="216">EY</text>
-            <circle cx="350" cy="222" r="8" fill="var(--accent)" stroke="var(--surface)" stroke-width="2"/>
-            <text x="364" y="220" fill="var(--accent-ink)">McKinsey</text>
-            <text x="364" y="236" font-size="11.5" font-weight="400" font-style="italic" fill="var(--muted)">híbrido ambíguo</text>
-          </g>
-        </svg>
-        </div>
-        <figcaption><strong>O quadrante inferior — conselho puro, sem construir nada — está vazio. Esse vazio é o achado principal do mapa:</strong> nenhuma das nove firmas ainda se posiciona como quem apenas recomenda. <strong>A posição da McKinsey é o segundo achado, e não é um erro de classificação.</strong> Ela é proprietária no uso interno e canal na relação com o cliente — a única das nove que ainda não escolheu de que lado da mesa quer estar. As demais já escolheram: Bain, PwC e Capgemini dependem do laboratório e têm a margem exposta se ele for direto ao cliente; Deloitte, EY e KPMG têm produto próprio, mas construído sobre stack de terceiro; BCG X e Accenture capturam a camada mais defensável hoje, com a estrutura de custo mais pesada.</figcaption>
-      </figure>
-
-      <h3>O indicador que desmente cada aposta</h3>
-      <p>Uma hipótese que não pode perder não é hipótese — é slogan. O que monitorar nos próximos doze meses:</p>
-      <div class="scroller"><table>
-        <caption>Condição de derrota de cada aposta</caption>
-        <thead><tr><th>Firma</th><th>O que monitorar</th><th>O que a desmentiria</th></tr></thead>
-        <tbody>
-          <tr><td class="firm">McKinsey</td><td>% de honorários por resultado <strong>com série desde 2019</strong></td><td>Ficar estável → não era efeito da IA</td></tr>
-          <tr><td class="firm">BCG</td><td>Crescimento do BCG X <em>versus</em> crescimento total</td><td>X crescendo menos → o <em>build</em> está comoditizando</td></tr>
-          <tr><td class="firm">Bain</td><td>Se a OpenAI Deployment Company passa a contratar direto no cliente</td><td>O canal vira intermediário dispensável</td></tr>
-          <tr><td class="firm">Deloitte</td><td>Primeiro número de ARR da Zora divulgado</td><td>Silêncio continuado → o produto é imaterial no faturamento</td></tr>
-          <tr><td class="firm">PwC</td><td>Receita ex-China e retomada de trainees</td><td>Retomada → o corte era ciclo, não IA</td></tr>
-          <tr><td class="firm">EY</td><td>Resposta regulatória a agentes em auditoria</td><td>Atestação automatizada sem intermediário licenciado → o fosso evapora</td></tr>
-          <tr><td class="firm">KPMG</td><td>Dependência do stack Microsoft em RFP multimodelo</td><td>Lock-in custando contrato</td></tr>
-          <tr><td class="firm">Accenture</td><td>Bookings — hoje <strong>−3%</strong> em moeda local</td><td>Queda persistente com GenAI subindo → canibalização, não adição</td></tr>
-          <tr><td class="firm">Capgemini</td><td>Ambição 2028 <em>versus</em> execução trimestral</td><td>Descolamento → era tese, não capacidade</td></tr>
-        </tbody>
-      </table></div>
+    <div class="kpis">
+      <div class="kpi"><span class="v">US$ 4,2 bi</span><span class="k">movimentação prevista de IA no Brasil em 2026</span></div>
+      <div class="kpi"><span class="v">41,7%</span><span class="k">participação do Brasil no mercado de IA da América Latina</span></div>
+      <div class="kpi"><span class="v">67%</span><span class="k">das empresas brasileiras tratam IA como prioridade estratégica</span></div>
+      <div class="kpi"><span class="v">9%</span><span class="k">das pequenas e médias conseguem medir retorno dos projetos de IA</span></div>
     </div>
+
+    <h3>1. Contratar quem sabe de modelo é contratar a fatia errada</h3>
+    <p>A própria BCG trabalha com a proporção 70/20/10 em projetos de IA que dão certo: 70% do esforço é gente e processo, 20% é dado e tecnologia, e apenas 10% é o algoritmo. A McKinsey chega a conclusão análoga, de que o que move resultado financeiro é o redesenho do fluxo de trabalho, não a escolha da ferramenta.</p>
+    <p>O dado brasileiro que fecha o argumento é o contraste entre 67% das empresas tratando IA como prioridade e apenas 9% das pequenas e médias conseguindo medir retorno. <strong>A lacuna não é de modelo, é de processo e medição.</strong> Quem vende algoritmo está vendendo os 10%.</p>
+
+    <h3>2. A economia da substituição é diferente e a pressão de preço chega mais tarde</h3>
+    <p>O valor de um dia de sócio no Brasil é uma ordem de grandeza menor que nos Estados Unidos. Isso significa que o ganho de margem por automação é proporcionalmente menor e que a deflação de preço que já se vê lá fora chega aqui mais tarde e mais fraca. O Brasil responde por cerca de 1% do negócio global de consultoria e 31% do faturamento da América Latina, o que o torna relevante regionalmente e periférico na definição de preço global.</p>
+    <p>A consequência prática é uma janela: as firmas globais reprecificam primeiro nos mercados centrais. Quem compra consultoria no Brasil ainda negocia sobre a régua antiga, e quem vende ainda tem tempo de arrumar o modelo antes que a régua mude.</p>
+
+    <h3>3. O nicho defensável local é regulatório e linguístico</h3>
+    <p>LGPD, eSocial, regulação setorial como ANS e ANEEL, jurisprudência trabalhista e particularidades fiscais são exatamente onde um modelo genérico erra. É também onde uma consultoria local com IA compete de igual para igual com as grandes globais, porque o diferencial deixa de ser capacidade de raciocínio e passa a ser conhecimento de contexto verificável.</p>
+    <p><strong>Quem sofre primeiro é quem vende o meio da tabela:</strong> estruturação, benchmark e análise genérica. Essa camada foi comoditizada e não volta a ser escassa. Sobram os dois extremos: o julgamento sênior que responde pelo resultado, e a construção do sistema que roda em produção.</p>
+
+    <div class="note">
+      <span class="label">O que observar nos próximos doze meses</span>
+      <p>Um único indicador resume se a mudança é real ou retórica no Brasil: <strong>o preço por projeto</strong>. Se a IA cortou cerca de 30% do custo de entrega e o preço não caiu, o que está havendo é captura de margem pelas firmas, e o preço por resultado é a forma de escolher o terreno antes que o cliente exija a economia de volta. Nenhuma das nove firmas divulga preço médio por projeto ou valor de diária.</p>
+    </div>
+
+    <p class="src"><span class="label">Fontes</span>
+      <a href="https://www.ideashub.com.br/blog/brasil-mercado-ia-4-bilhoes-2026-como-entrar">IDEAS Hub, mercado brasileiro de IA em 2026</a> ·
+      <a href="https://fastcompanybrasil.com/ia/adocao-de-ia-no-brasil-em-2026-uma-questao-de-lideranca/">Fast Company Brasil, adoção de IA no Brasil</a> ·
+      <a href="https://braziljournal.com/opiniao-o-que-sobrou-da-consultoria-depois-da-ai/">Brazil Journal, o que sobrou da consultoria depois da IA</a> ·
+      <a href="https://www.brasilagro.com.br/conteudo/revolucao-consultorias-puxam-agenda-de-transformacao-no-mercado.html">Brasilagro, participação do Brasil no mercado de consultoria</a> ·
+      <a href="https://www.spacemoney.com.br/economia/consultoria-inteligencia-artificial-o-que-sobra-para-o-consultor-humano/">SpaceMoney, o que sobra para o consultor humano</a> ·
+      <a href="https://www.distrito.me/blog/consultoria-de-ia-o-que-e-importancia-6-principais-2026">Distrito, consultorias de IA no Brasil</a>
+    </p>
   </div>
 </section>
 
-<!-- 03 -->
-<section id="causalidade">
+<section>
   <div class="wrap">
-    <div class="shead"><div class="snum">03</div><div>
-      <h2>O teste de causalidade que estes dados permitem</h2>
-      <p class="sub">Esta é a seção que a maior parte do material sobre o tema não faz — e a que mais mudou depois da validação.</p>
-    </div></div>
-    <div class="body">
-      <p>A tentação é montar uma tabela de "intensidade de IA × crescimento" e declarar correlação, ou a ausência dela. <strong>Não dá — e é importante dizer por quê:</strong> cada firma define sua própria métrica de IA (receita, investimento, número de agentes, pessoas requalificadas), e nenhuma é comparável com a das outras. <strong>Qualquer ranking de "intensidade de IA" é arbitrário, e um ranking arbitrário produz a correlação que o autor quiser.</strong></p>
-      <p>O que os dados permitem afirmar é mais modesto e mais robusto:</p>
-
-      <figure>
-        <div class="fig-title">Crescimento de receita no último exercício reportado · moeda local</div>
-        <div class="fig-scroll">
-        <svg viewBox="0 0 680 310" role="img" aria-label="Gráfico de barras horizontais do crescimento de receita: BCG 7,0%; KPMG 5,1%; Deloitte 4,8%; EY 4,0%; Accenture 3,0%; PwC 2,7%. Accenture e PwC têm choques documentados não relacionados a IA.">
-          <g stroke="var(--rule)" stroke-width="1">
-            <line x1="118" y1="18" x2="118" y2="266"/>
-            <line x1="238.5" y1="18" x2="238.5" y2="266"/>
-            <line x1="359" y1="18" x2="359" y2="266"/>
-            <line x1="479.5" y1="18" x2="479.5" y2="266"/>
-            <line x1="600" y1="18" x2="600" y2="266"/>
-          </g>
-          <g font-family="IBM Plex Mono, monospace" font-size="10.5" fill="var(--muted)" text-anchor="middle">
-            <text x="118" y="284">0%</text><text x="238.5" y="284">2%</text><text x="359" y="284">4%</text><text x="479.5" y="284">6%</text><text x="600" y="284">8%</text>
-          </g>
-          <g font-family="IBM Plex Sans, sans-serif" font-size="13" font-weight="600" fill="var(--ink)" text-anchor="end">
-            <text x="108" y="45">BCG</text>
-            <text x="108" y="87">KPMG</text>
-            <text x="108" y="129">Deloitte</text>
-            <text x="108" y="171">EY</text>
-            <text x="108" y="213">Accenture</text>
-            <text x="108" y="255">PwC</text>
-          </g>
-          <g fill="var(--bar)">
-            <path d="M118 27 H536 Q540 27 540 31 V45 Q540 49 536 49 H118 Z"/>
-            <path d="M118 69 H421 Q425 69 425 73 V87 Q425 91 421 91 H118 Z"/>
-            <path d="M118 111 H403 Q407 111 407 115 V129 Q407 133 403 133 H118 Z"/>
-            <path d="M118 153 H355 Q359 153 359 157 V171 Q359 175 355 175 H118 Z"/>
-            <path d="M118 195 H295 Q299 195 299 199 V213 Q299 217 295 217 H118 Z"/>
-            <path d="M118 237 H277 Q281 237 281 241 V255 Q281 259 277 259 H118 Z"/>
-          </g>
-          <g font-family="IBM Plex Mono, monospace" font-size="12.5" font-weight="600" fill="var(--ink)" font-variant-numeric="tabular-nums">
-            <text x="550" y="43">7,0%</text>
-            <text x="435" y="85">5,1%</text>
-            <text x="417" y="127">4,8%</text>
-            <text x="369" y="169">4,0%</text>
-            <text x="309" y="211">3,0%</text>
-            <text x="291" y="253">2,7%</text>
-          </g>
-          <g font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="600" fill="var(--accent)">
-            <text x="360" y="211">⚑ cortes federais nos EUA</text>
-            <text x="342" y="253">⚑ suspensão regulatória na China</text>
-          </g>
-        </svg>
-        </div>
-        <figcaption><strong>⚑ marca choque documentado e não relacionado a IA.</strong> Accenture: cortes de contratos federais americanos, com 8% da receita global exposta. PwC: suspensão regulatória de seis meses na China no caso Evergrande, com perda documentada de clientes. Accenture é do Q3 FY2026; as demais são do último exercício anual reportado.</figcaption>
-      </figure>
-
-      <h3>Três observações que qualquer tese causal precisa explicar primeiro</h3>
-      <ol>
-        <li><strong>As duas firmas que menos cresceram são exatamente as duas com choques não relacionados a IA bem documentados.</strong> Não é coincidência que se possa ignorar — é a explicação mais simples disponível, e ela não envolve inteligência artificial.</li>
-        <li><strong>A firma com o maior compromisso comercial declarado com a OpenAI é a última da lista.</strong> A PwC foi a primeira revendedora do ChatGPT Enterprise e a maior cliente corporativa da empresa. Se proximidade com a fronteira produzisse crescimento, ela não estaria em último.</li>
-        <li><strong>A firma que mais cresceu é a que reporta seu número de IA de forma mais ambígua.</strong> A BCG cresceu 7% — e é justamente onde o "25%" tem duas leituras incompatíveis.</li>
-      </ol>
-
-      <p class="pull">Com os dados públicos disponíveis, <strong>não é possível atribuir à IA a desaceleração, as demissões ou o congelamento salarial</strong> — nem sustentar o contrário. O que é possível afirmar é que existem <strong>explicações alternativas grandes, documentadas e não descontadas</strong>, e que as firmas <em>narram</em> essas decisões como consequência da IA. Este documento trata a narrativa como narrativa.</p>
-    </div>
-  </div>
-</section>
-
-<!-- 04/05 -->
-<section id="firmas">
-  <div class="wrap">
-    <div class="shead"><div class="snum">05</div><div>
-      <h2>As nove firmas, uma a uma</h2>
-      <p class="sub">Cada aposta vem no formato que a torna falsificável: o que aposta, do que abre mão, e o que a desmentiria.</p>
-    </div></div>
-    <div class="body">
-
-      <div class="note">
-        <span class="lbl">Os cinco vetores do reposicionamento</span>
-        <p><strong>1 · Plataforma interna proprietária</strong> — construir a camada de IA sobre o acervo de conhecimento da firma, que é o ativo real. <strong>2 · Aliança com laboratório de fronteira</strong> — garantir acesso privilegiado ao modelo e virar canal de distribuição dele. <strong>3 · Produtização</strong> — vender agentes por assinatura em vez de horas de gente. <strong>4 · Reprecificação</strong> — desacoplar receita de horas antes que o cliente o exija. <strong>5 · Redesenho da pirâmide</strong> — menos base júnior, congelamento de salário de entrada, corte de back-office.</p>
-        <p>Os vetores 1 a 4 são praticados por praticamente todas, o que significa que <strong>não diferenciam ninguém</strong> — são condição de mercado, não estratégia. O vetor 5 é a exceção interessante: <strong>a BCG cresceu o quadro</strong> (~33.000 → ~33.500) enquanto as demais cortavam, o que enfraquece a leitura de que a IA impõe encolhimento ao setor inteiro.</p>
-      </div>
-
-      <!-- McKinsey -->
-      <div class="firm-block">
-        <div class="firm-head"><h3>McKinsey &amp; Company</h3><span class="firm-tag">Platô de US$ 15–16 bi · 40.000 pessoas</span></div>
-        <p>Foi a primeira das MBB a industrializar IA internamente. O <strong>Lilli</strong>, lançado em julho de 2023, roda sobre o acervo proprietário da firma: <span class="chip w">⚠︎</span> mais de 500 mil prompts por mês, com até 30% de economia de tempo em pesquisa e síntese.</p>
-        <p>O movimento arquiteturalmente mais relevante é o <strong>modelo federado de agentes</strong>: a firma abriu a criação de agentes a todos os funcionários, em linguagem natural e com revisão central de risco, em vez de concentrá-la num time de IA. É escolha de desenho organizacional, não de tecnologia.</p>
-        <div class="note flag"><span class="lbl">Ressalva de checagem</span>
-          <p>Circulam números específicos para esse modelo federado — da ordem de ~150 agentes centrais e ~17.000 criados por funcionários. <strong>A validação independente desta pesquisa não conseguiu localizar nenhum dos dois em fonte alguma</strong>, nem primária nem de imprensa. Por isso foram <strong>removidos</strong>. O que é público e verificável é a progressão do total: <strong>~3.000 agentes em meados de 2024 → ~25.000 em janeiro de 2026</strong>.</p>
-        </div>
-        <p>No CES de janeiro de 2026, <strong>Bob Sternfels</strong> descreveu a firma como tendo "60 mil pessoas: 40 mil humanos e ~25 mil agentes", com expectativa de paridade até o fim de 2026. Resumiu o efeito como <strong>"25 ao quadrado"</strong>: funções voltadas ao cliente +25%, não voltadas ao cliente −25%, com produção dessa área +10%.</p>
-        <p><em>Duas ressalvas sobre esse número.</em> Contar agentes como pessoas é escolha retórica, não medida — e o dado entrou no vocabulário do setor sem que ninguém definisse o que conta como um agente. E o próprio número oscilou conforme o palco: Sternfels citou <strong>20.000 num podcast da Harvard Business Review</strong> e <strong>25.000 no CES</strong>; a McKinsey confirmou depois que 25.000 é o correto. Uma variação de 25% em semanas, num indicador escolhido como vitrine, diz muito sobre a natureza da métrica.</p>
-        <p><strong>Reprecificação.</strong> Cerca de um quarto dos honorários globais já vem de preço atrelado a resultado — informação dada em briefing de novembro de 2025 por <strong>Michael Birshan</strong>, <em>managing partner</em> para Reino Unido, Irlanda e Israel. <strong>Ressalva que muda a leitura:</strong> precificação por performance existe na McKinsey há décadas, e nenhuma fonte pública oferece a série histórica. Sem saber o percentual de 2019, os 25% de hoje não provam nada sobre IA. É o número mais estrutural do dossiê e o pior sustentado.</p>
-        <p><strong>O lado defensivo.</strong> Receita em platô. Headcount do pico de ~45.000 em 2022 para ~40.000, com discussão de cortar ~10% das funções não voltadas ao cliente em 18 a 24 meses. O recrutamento passou a mirar humanidades e a incluir um teste com o próprio Lilli na seleção.</p>
-        <div class="bet"><div class="hdr">Aposta central · inferência analítica, não declaração da firma</div>
-          <dl>
-            <dt>Aposta</dt><dd>O conhecimento codificado deixou de ser o ativo escasso; julgamento e responsabilidade pelo resultado são. Dá para substituir alavancagem humana por alavancagem de agentes, encolher tudo que não fala com o cliente e cobrar por impacto.</dd>
-            <dt>Renuncia a</dt><dd>Previsibilidade de caixa — receita por resultado é diferida e condicional, o que forçou mexer na remuneração dos próprios sócios.</dd>
-            <dt>Erraria se</dt><dd>Até 2028, o percentual por resultado não subir acima do patamar histórico pré-2022, revelando que a mudança era retórica; ou se a erosão da base júnior comprometer o pipeline de sócios.</dd>
-          </dl>
-        </div>
-        <p class="srcs"><span class="lbl">Fontes</span>
-          <a href="https://www.mckinsey.com/capabilities/tech-and-ai/how-we-help-clients/rewiring-the-way-mckinsey-works-with-lilli">Lilli (primária)</a> ·
-          <a href="https://www.mckinsey.com/capabilities/tech-and-ai/our-insights/what-mckinsey-learned-while-creating-its-generative-ai-platform">Criação da plataforma (primária)</a> ·
-          <a href="https://www.mckinsey.com/about-us/new-at-mckinsey-blog/mckinsey-and-openai-scale-ai-driven-transformations-with-new-frontier-alliance">Frontier Alliance com a OpenAI (primária)</a> ·
-          <a href="https://finance.yahoo.com/news/mckinseys-ceo-breaks-down-ai-100301404.html">Fortune — Sternfels no CES 2026</a> ·
-          <a href="https://fortune.com/2026/01/14/how-to-get-hired-at-mckinsey-ai-tools-liberal-arts-creativity/">Fortune — recrutamento e humanidades</a> ·
-          <a href="https://slashdot.org/story/25/12/16/1727251/mckinsey-plots-thousands-of-job-cuts-in-slowdown-for-consulting-industry">Bloomberg — planos de corte</a>
-        </p>
-      </div>
-
-      <!-- BCG -->
-      <div class="firm-block">
-        <div class="firm-head"><h3>Boston Consulting Group</h3><span class="firm-tag">US$ 14,4 bi · +7,0% · 22º ano de crescimento</span></div>
-        <p>Pelos números públicos, é a firma que foi mais longe na conversão de IA em receita. No release de <strong>23 de abril de 2026</strong>: US$ 14,4 bilhões em 2025, +7% sobre os US$ 13,5 bi de 2024.</p>
-        <div class="note flag"><span class="lbl">O número de maior risco deste dossiê</span>
-          <p>O release primário diz: <em>"serviços focados em IA e tecnologia representam agora <strong>mais de 40%</strong> da receita total, <strong>impulsionados por 25% de crescimento ano a ano</strong> em serviços de IA."</em> A <strong>Bloomberg</strong> noticiou o mesmo 25% como <strong>participação da IA na receita</strong>. As duas leituras são incompatíveis, e a diferença é grande: uma diz que a IA cresceu 25%, a outra que a IA <em>é</em> 25% do faturamento. O valor de ~US$ 3,6 bi que circula é aritmética derivada da segunda leitura — <strong>não é cifra reportada por ninguém</strong>.</p>
-        </div>
-        <p>O veículo é o <strong>BCG X</strong>, com mais de 3.000 especialistas em build e design, liderado por Sylvain Duranton — fusão de BCG GAMMA, Digital Ventures e Platinion. A tese é explícita: não recomendar a transformação, <strong>construir o sistema</strong>.</p>
-        <p>Internamente operam <strong>Deckster</strong> e <strong>GENE</strong>. Circula a afirmação de que ~70% das horas economizadas são reinvestidas em trabalho de maior valor — <strong>número que a validação só localizou em agregador de conteúdo, sem fonte primária da BCG</strong>. Ainda que fosse real, não passa num teste de consistência: se 30% de economia com 70% de reinvestimento fossem materiais, a receita por consultor estaria disparando; a BCG cresceu 7% com headcount também crescendo. Ou a economia não é material, ou as horas reinvestidas não são faturáveis. <strong>Os 30% que não foram reinvestidos são o número deflacionário — e ninguém o divulga.</strong></p>
-        <p><strong>Duplo alinhamento.</strong> É das poucas com aliança relevante nos dois lados: Anthropic desde setembro de 2023 e parceira fundadora das Frontier Alliances da OpenAI. Aposta deliberada de neutralidade de fornecedor.</p>
-        <p><strong>Preço — e aqui a BCG é mais transparente que as concorrentes.</strong> Schweizer detalha que <strong>três quartos dos maiores casos de IA da firma já têm arranjo de fee variável</strong>, mas que o modelo por resultado representa <strong>"significativamente menos de um terço"</strong> do trabalho total. É a única quantificação pública e honesta do fenômeno em todo o setor — e serve de calibragem para o número da McKinsey, que vem sem série histórica e sem denominador explicado.</p>
-        <div class="bet"><div class="hdr">Aposta central · inferência</div>
-          <dl>
-            <dt>Aposta</dt><dd>A camada de <em>build</em> corporativo continuará escassa e cara o bastante para sustentar 3.000 especialistas com custo de consultoria — mesmo com os laboratórios lançando ferramental que reduz o custo de construir.</dd>
-            <dt>Renuncia a</dt><dd>Leveza de estrutura: carrega custo de engenharia que uma firma de conselho puro não tem.</dd>
-            <dt>Erraria se</dt><dd>Até 2028, o custo de construir sistemas agênticos cair a ponto de o cliente internalizar o <em>build</em>, deixando à BCG apenas a camada de conselho que ela mesma declara comoditizada. <strong>Indicador: BCG X crescendo mais devagar que a receita total.</strong></dd>
-          </dl>
-        </div>
-        <p class="srcs"><span class="lbl">Fontes</span>
-          <a href="https://www.bcg.com/press/23april2026-bcg-revenue-22nd-consecutive-year-growth">Receita 2025 (primária)</a> ·
-          <a href="https://www.bloomberg.com/news/articles/2026-04-23/boston-consulting-group-says-ai-work-brought-25-of-2025-revenue">Bloomberg — IA e receita</a> ·
-          <a href="https://www.bcg.com/about/expertise/ai-changing-consulting-and-pricing-models">Schweizer sobre preço (primária)</a> ·
-          <a href="https://www.bcg.com/about/partner-ecosystem/openai">Parceria OpenAI (primária)</a> ·
-          <a href="https://www.anthropic.com/news/anthropic-bcg">Aliança Anthropic (primária)</a> ·
-          <a href="https://www.cityam.com/ai-focused-services-make-up-40-per-cent-of-bcgs-2025-revenue/">City AM — 40% da receita</a>
-        </p>
-      </div>
-
-      <!-- Bain -->
-      <div class="firm-block">
-        <div class="firm-head"><h3>Bain &amp; Company</h3><span class="firm-tag">OpenAI Elite Partner · investidora na Deployment Company</span></div>
-        <p>A Bain escolheu <strong>profundidade de aliança em vez de amplitude de portfólio</strong>. Em vez de construir uma plataforma agêntica própria vendável, apostou em ser o parceiro de implantação preferencial de um laboratório de fronteira.</p>
-        <p>A aliança global de serviços com a OpenAI foi anunciada em <strong>fevereiro de 2023</strong>, expandida em outubro de 2024 e escalou em dois movimentos: em <strong>11 de maio de 2026</strong> a Bain investiu na <strong>OpenAI Deployment Company</strong>, veículo criado com 19 investidores, atuando no eixo de private equity e empresas de portfólio; em <strong>20 de julho de 2026</strong> foi nomeada <strong>OpenAI Elite Partner</strong>, o nível mais alto da rede.</p>
-        <p>Internamente, o núcleo é o <strong>Sage</strong>, plataforma de agentes de informação sobre modelos da OpenAI; o braço de entrega digital é o <strong>Bain Vector</strong>. Também formalizou parceria com <strong>Andrew Ng</strong> (julho de 2025) e, em janeiro de 2026, com sete fundos de venture capital — Bain Capital Ventures, Battery, ICONIQ, Insight, Lightspeed, Menlo e NEA.</p>
-        <div class="note flag"><span class="lbl">Dado defasado</span>
-          <p>Receita habilitada por tecnologia e IA ≈ <strong>30% do negócio, meta &gt;50%</strong> — mas este dado é de <strong>dezembro de 2024</strong>, sem atualização pública identificada. Num dossiê com corte em setembro de 2026, são ~21 meses de defasagem: o número pode estar bem mais alto, ou estagnado, e não há como saber.</p>
-        </div>
-        <p><strong>A leitura crítica que a própria Bain não faz.</strong> Investir na OpenAI Deployment Company é comprar cadeira na mesa de um potencial desintermediador — que, note-se, mira exatamente o segmento onde a Bain lidera. <strong>Isso não é fosso; é hedge.</strong> E hedge é confissão de vulnerabilidade, não demonstração de força.</p>
-        <div class="bet"><div class="hdr">Aposta central · inferência</div>
-          <dl>
-            <dt>Aposta</dt><dd>O laboratório de fronteira terá a mão mais forte na camada de implantação, e a melhor posição disponível para uma consultoria é a de sócio minoritário do disruptor, ancorada num nicho onde a relação já é dominante.</dd>
-            <dt>Renuncia a</dt><dd>Independência tecnológica e a qualquer chance de capturar a margem de plataforma.</dd>
-            <dt>Erraria se</dt><dd>Até 2028, a OpenAI Deployment Company passar a contratar direto no cliente de private equity — momento em que o canal vira intermediário dispensável e a participação minoritária não compensa a receita perdida.</dd>
-          </dl>
-        </div>
-        <p class="srcs"><span class="lbl">Fontes</span>
-          <a href="https://www.bain.com/about/media-center/press-releases/2026/bain-company-named-an-openai-elite-partner/">Elite Partner (primária)</a> ·
-          <a href="https://www.bain.com/about/media-center/press-releases/2026/bain-company-openai-a-new-venture-to-deploy-ai-at-enterprise-scale/">Investimento na Deployment Company (primária)</a> ·
-          <a href="https://www.bain.com/about/partnerships-alliance-ecosystem/openai-alliance/">Aliança OpenAI (primária)</a> ·
-          <a href="https://www.bain.com/about/media-center/press-releases/20252/strategic-ai-transformation-partnership-with-dr.-andrew-ng">Parceria com Andrew Ng (primária)</a> ·
-          <a href="https://www.bain.com/about/media-center/press-releases/2026/bain--company-formalizes-partnership-with-seven-flagship-venture-capital-firms-to-drive-ai-innovation-opportunities-for-clients/">Sete fundos de VC (primária)</a> ·
-          <a href="https://www.bain.com/about/media-center/press-releases/2024/bain--company-enhances-leadership-of-its-digital-practicesai-insights-and-solutions-and-enterprise-technologyamid-high-client-demand/">Vector e Sage (primária)</a>
-        </p>
-      </div>
-
-      <!-- Deloitte -->
-      <div class="firm-block">
-        <div class="firm-head"><h3>Deloitte</h3><span class="firm-tag">US$ 70,5 bi · +4,8% · 1ª acima de US$ 70 bi</span></div>
-        <p>É a firma que foi mais longe na conversão de serviço em produto. Em março de 2025, no NVIDIA GTC, lançou a <strong>Zora AI</strong> — plataforma agêntica com portfólio de agentes prontos para finanças, capital humano, supply chain, compras, vendas e marketing e atendimento. Construída sobre o stack da NVIDIA, é vendida por <strong>assinatura em nuvem</strong>. A Deloitte a chama de seu <strong>"primeiro negócio de produto de IA agêntica"</strong> — declaração de mudança de categoria.</p>
-        <p><span class="chip w">⚠︎</span> <strong>Prova de conceito interna:</strong> implantou a versão de finanças na própria operação, reportando −25% de custo e +40% de produtividade.</p>
-        <p><strong>A aliança com a Anthropic</strong> (outubro de 2025) levou o Claude a <strong>mais de 470.000 funcionários em 150 países</strong> — maior deployment corporativo já feito pela Anthropic. Inclui um <strong>Claude Center of Excellence</strong>, certificação de 15.000 profissionais e soluções com compliance embutido para setores regulados.</p>
-        <div class="note flag"><span class="lbl">O contraponto crítico</span>
-          <p>Em outubro de 2025 a <strong>Deloitte Austrália devolveu a última parcela — cerca de A$ 97 mil — de um contrato de A$ 440 mil</strong> com o Departamento de Emprego e Relações de Trabalho. <em>(Boa parte da imprensa noticiou como "reembolso de US$ 290 mil"; esse é o valor do contrato, não do que foi devolvido.)</em> O relatório entregue tinha notas de rodapé incorretas, referências inexistentes e citações fabricadas — incluindo uma atribuída a um juiz federal. A Deloitte admitiu ter usado Azure OpenAI GPT-4o.</p>
-        </div>
-        <div class="bet"><div class="hdr">Aposta central · inferência</div>
-          <dl>
-            <dt>Aposta</dt><dd>Se o agente executa a tarefa, o produto é o agente. A escala de 470 mil pessoas é o que permite amortizar plataforma e virar empresa de produto — e o diferencial não será o modelo, será a garantia de que ele não erra em contexto regulado.</dd>
-            <dt>Renuncia a</dt><dd>Margem de serviço no curto prazo e ao controle sobre o próprio stack: depende de NVIDIA, Anthropic, Oracle e SAP.</dd>
-            <dt>Erraria se</dt><dd>Até 2028, a Zora seguir sem um número de ARR divulgado — sinal de que a "empresa de produto" é reposicionamento de marca sobre um negócio que continua sendo de horas.</dd>
-          </dl>
-        </div>
-        <p class="srcs"><span class="lbl">Fontes</span>
-          <a href="https://www.deloitte.com/global/en/about/press-room/global-revenue-announcement.html">Receita FY2025 (primária)</a> ·
-          <a href="https://www.prnewswire.com/news-releases/deloitte-unveils-zora-ai-agentic-ai-for-tomorrows-workforce-302404892.html">Lançamento da Zora AI (primária)</a> ·
-          <a href="https://www.deloitte.com/au/en/about/press-room/deloitte-launches-global-agentic-network-to-power-digital-workforce-solutions-030625.html">Global Agentic Network (primária)</a> ·
-          <a href="https://www.anthropic.com/news/deloitte-anthropic-partnership">Parceria Anthropic (primária)</a> ·
-          <a href="https://www.cnbc.com/2025/10/06/anthropic-deloitte-enterprise-ai.html">CNBC — maior deployment da Anthropic</a> ·
-          <a href="https://fortune.com/2025/10/07/deloitte-ai-australia-government-report-hallucinations-technology-290000-refund">Fortune — reembolso na Austrália</a> ·
-          <a href="https://oecd.ai/en/incidents/2025-10-05-be45">OECD.AI — registro do incidente</a>
-        </p>
-      </div>
-
-      <!-- PwC -->
-      <div class="firm-block">
-        <div class="firm-head"><h3>PwC</h3><span class="firm-tag">US$ 56,9 bi · +2,7% · 3º ano de desaceleração</span></div>
-        <p>A PwC apostou numa tese diferenciada: <strong>o gargalo não é o modelo, é a orquestração</strong>. Empresas terão agentes de dez fornecedores e ninguém para fazê-los trabalhar juntos com governança.</p>
-        <p>O produto é o <strong>agent OS</strong>, lançado em <strong>27 de março de 2025</strong> — framework para construir, orquestrar e integrar agentes através de plataformas e funções. É <strong>cloud-agnóstico</strong> (AWS, Google Cloud, Azure, Oracle, Salesforce e on-premises), com interface visual, e a firma afirma entrega até 10× mais rápida. Em agosto de 2025, portfólio de <strong>mais de 120 agentes</strong> com o Google Cloud.</p>
-        <p><strong>Histórico de aliança.</strong> Abril de 2023: US$ 1 bilhão em três anos, com Microsoft e OpenAI. Maio de 2024: <strong>primeira revendedora do ChatGPT Enterprise e maior cliente corporativa da OpenAI</strong>, com rollout para mais de 100.000 funcionários nos EUA e Reino Unido.</p>
-        <p><strong>O lado defensivo — e ele é severo.</strong> Crescimento de apenas 2,7% em moeda local, pior desempenho da Big Four. <strong>~5.600 cortes</strong> (primeira redução global desde 2010), headcount abaixo de 365.000, e <strong>abandono formal da meta de +100.000 pessoas até 2026</strong>, definida em 2021 por Mohamed Kande. Corte de trainees em 2025. Em 2026, reestruturação da consultoria global e migração para <strong>"AI Studios"</strong>.</p>
-        <div class="note flag"><span class="lbl">A causa concorrente que muda a leitura</span>
-          <p>A desaceleração da PwC <strong>não pode ser atribuída à IA sem antes descontar a China</strong>: suspensão de seis meses da PwC Zhong Tian em setembro de 2024, multa de ~US$ 62 milhões no continente e US$ 166 milhões adicionais em Hong Kong (abril de 2026) pelo caso Evergrande, com perda documentada de clientes — o Bank of China migrou para a EY.</p>
-        </div>
-        <div class="bet"><div class="hdr">Aposta central · inferência</div>
-          <dl>
-            <dt>Aposta</dt><dd>A camada de valor não é o modelo nem o agente individual — é a orquestração governada entre agentes de fornecedores distintos. Agnosticismo de nuvem e de modelo é vantagem competitiva, não indecisão.</dd>
-            <dt>Renuncia a</dt><dd>Profundidade de integração com qualquer stack específico, e ao crescimento por headcount.</dd>
-            <dt>Erraria se</dt><dd>Até 2028, os próprios laboratórios ou hyperscalers resolverem a interoperabilidade entre agentes por padrão — momento em que a camada de orquestração vira commodity de infraestrutura, sem prêmio de consultoria.</dd>
-          </dl>
-        </div>
-        <p class="srcs"><span class="lbl">Fontes</span>
-          <a href="https://www.pwc.com/us/en/about-us/newsroom/press-releases/pwc-launches-ai-agent-operating-system-enterprises.html">Lançamento do agent OS (primária)</a> ·
-          <a href="https://www.pwc.com/us/en/services/ai/agent-os.html">agent OS (primária)</a> ·
-          <a href="https://www.pwc.com/us/en/about-us/newsroom/press-releases/google-cloud-ai-agent-ecosystem.html">Agentes com Google Cloud (primária)</a> ·
-          <a href="https://www.cnbc.com/2024/05/29/pwc-to-become-openais-first-reseller-and-largest-enterprise-user.html">CNBC — 1ª revendedora da OpenAI</a> ·
-          <a href="https://www.cfobrew.com/stories/2025/11/03/pwc-cuts-head-count-amid-slowing-revenue-growth">CFO Brew — cortes e desaceleração</a> ·
-          <a href="https://www.fortune.com/asia/2024/08/22/pwc-faces-six-month-ban-china-auditing-evergrande">Fortune Asia — suspensão na China</a> ·
-          <a href="https://finance.yahoo.com/markets/stocks/articles/hong-kong-regulators-fine-pwc-124621007.html">Multa de US$ 166 mi em Hong Kong</a>
-        </p>
-      </div>
-
-      <!-- EY -->
-      <div class="firm-block">
-        <div class="firm-head"><h3>EY</h3><span class="firm-tag">US$ 53,2 bi · +4,0% · ~406.200 pessoas</span></div>
-        <p>Foi a primeira Big Four a fazer aposta de capital declarada e nomeada: em setembro de 2023 lançou a <strong>EY.ai</strong> após investimento de US$ 1,4 bilhão, parte de um plano corporativo de US$ 10 bi em três anos. Junto veio o <strong>EYQ</strong>, LLM interno.</p>
-        <p>A aceleração veio em 2025: em <strong>março</strong>, a <strong>EY.ai Agentic Platform</strong> com a NVIDIA, com foco inicial deliberado em <strong>fiscal, risco e finanças</strong>; em <strong>junho</strong>, as soluções de gestão de risco; em <strong>dezembro</strong>, uma plataforma de <strong>IA física</strong>, a abertura do <strong>EY.ai Lab</strong> e a criação de liderança global de Robótica e IA Física.</p>
-        <p>Sob a estratégia <strong>"All in"</strong> de Janet Truncale: <span class="chip w">⚠︎</span> receita de IA +30%, mais de 100 aplicações implantadas, <strong>~1.000 agentes</strong> em desenvolvimento ou produção.</p>
-        <div class="note flag"><span class="lbl">Correção relevante sobre o número de agentes</span>
-          <p>Circula amplamente a cifra de "50.000 agentes da EY" associada ao FY2025 — <strong>e ela está fora de contexto</strong>. O número do FY2025 é ~1.000. Os ~50.000 vêm de um anúncio separado, de 2026, do <strong>EY Global Delivery Services</strong> em Bengaluru, referem-se a agentes <strong>já implantados</strong> naquela operação, e vêm com meta de 100.000 até 2028. <em>Também removida na validação: a cifra de "&gt;15.000 profissionais em projetos de IA", que não pôde ser confirmada.</em></p>
-          <p>Sobre o investimento: os US$ 1,4 bilhão são o aporte de lançamento de 2023. Em 2025–26 a EY declara investir <strong>mais de US$ 1 bilhão por ano</strong> — o 1,4 bi não é o esforço total, é o ponto de partida.</p>
-        </div>
-        <p><strong>A leitura estratégica.</strong> Começar por fiscal, risco e auditoria — e não por estratégia ou marketing — não é acidental. São domínios em que o erro de um agente tem consequência jurídica, o que os torna difíceis de comoditizar por um modelo genérico e é exatamente onde a marca EY tem licença para operar.</p>
-        <div class="bet"><div class="hdr">Aposta central · inferência</div>
-          <dl>
-            <dt>Aposta</dt><dd>O fosso não é capacidade de raciocínio, é responsabilidade profissional em domínio regulado. Agentes verticalizados em fiscal, risco e auditoria são defensáveis por regulação, não por tecnologia.</dd>
-            <dt>Renuncia a</dt><dd>Velocidade e tamanho de mercado — o regulado é lento e menor que o horizontal.</dd>
-            <dt>Erraria se</dt><dd>Até 2028, reguladores admitirem atestação automatizada sem intermediário licenciado; ou se a pressão sobre o conflito advisory/audit forçar separação estrutural.</dd>
-          </dl>
-        </div>
-        <p class="srcs"><span class="lbl">Fontes</span>
-          <a href="https://www.ey.com/en_gl/newsroom/2023/09/ey-announces-launch-of-artificial-intelligence-platform-ey-ai-following-us-1-4b-investment">Lançamento da EY.ai (primária)</a> ·
-          <a href="https://www.ey.com/en_us/newsroom/2025/03/ey-launching-ey-ai-agentic-platform-created-with-nvidia-ai-to-drive-multi-sector-transformation-starting-with-tax-risk-and-finance-domains">Agentic Platform com NVIDIA (primária)</a> ·
-          <a href="https://www.ey.com/en_gl/newsroom/2025/06/ey-announces-the-launch-of-risk-management-solutions-on-the-ey-ai-agentic-platform-accelerated-by-nvidia">Soluções de risco (primária)</a> ·
-          <a href="https://www.ey.com/en_gl/newsroom/2025/12/ey-announces-rollout-of-new-physical-ai-platform-opening-of-ey-ai-lab-and-ey-global-robotics-and-physical-ai-leader-appointment">IA física e EY.ai Lab (primária)</a> ·
-          <a href="https://www.ey.com/en_gl/newsroom/2025/10/ey-announces-global-revenue-of-us-53-2b-for-fiscal-year-2025">Receita FY2025 (primária)</a>
-        </p>
-      </div>
-
-      <!-- KPMG -->
-      <div class="firm-block">
-        <div class="firm-head"><h3>KPMG</h3><span class="firm-tag">US$ 39,8 bi · +5,1% · melhor crescimento da Big Four</span></div>
-        <p>A KPMG apostou em <strong>consolidação</strong>. Em junho de 2025 lançou o <strong>KPMG Workbench</strong> — sua plataforma de IA única e fundacional, sobre o Microsoft Azure AI Foundry, com comunicação agente-a-agente. <span class="chip w">⚠︎</span> ~50 agentes ativos no lançamento, ~1.000 "em desenvolvimento".</p>
-        <p>O ponto decisivo é que o Workbench não é produto separado — é a <strong>fundação que alimenta as três plataformas de entrega ao cliente</strong>: Digital Gateway (Tax), Velocity (Advisory) e Clara (Audit). A KPMG não colocou IA ao lado da entrega; <strong>recolocou a entrega inteira sobre um trilho único e governado</strong>.</p>
-        <p>Em <strong>9 de junho de 2026</strong>, KPMG e Microsoft anunciaram escala global de agentes via Agent 365 e Copilot, este último para os ~276.000 profissionais da rede — aprofundando a aposta em stack único de fornecedor, escolha oposta à da PwC (agnóstica) e à da BCG (dupla).</p>
-        <div class="bet"><div class="hdr">Aposta central · inferência</div>
-          <dl>
-            <dt>Aposta</dt><dd>Vale trocar opcionalidade por governança. Um único stack sobre o qual toda a entrega roda é mais defensável — e mais auditável — que um portfólio agnóstico com dezenas de pilotos.</dd>
-            <dt>Renuncia a</dt><dd>Poder de barganha com a Microsoft e à capacidade de trocar de modelo se o stack ficar para trás.</dd>
-            <dt>Erraria se</dt><dd>Até 2028, o diferencial de capacidade entre modelos abrir a ponto de o lock-in custar contratos; ou se clientes passarem a exigir multimodelo por política própria.</dd>
-          </dl>
-        </div>
-        <p class="srcs"><span class="lbl">Fontes</span>
-          <a href="https://kpmg.com/xx/en/media/press-releases/2025/06/kpmg-launches-a-multi-agent-ai-platform-transforming-client-delivery-and-ways-of-working-across-the-global-organization.html">Lançamento do Workbench (primária)</a> ·
-          <a href="https://kpmg.com/xx/en/what-we-do/services/ai/agentic-ai-platform.html">Plataforma agêntica (primária)</a> ·
-          <a href="https://kpmg.com/xx/en/media/press-releases/2025/12/kpmg-delivers-rise-in-global-revenue.html">Receita FY2025 (primária)</a> ·
-          <a href="https://news.microsoft.com/source/2026/06/09/kpmg-and-microsoft-scale-trusted-enterprise-ai-agents-globally-through-deployment-of-agent-365-and-copilot/">Microsoft — Agent 365 e Copilot (primária)</a> ·
-          <a href="https://www.microsoft.com/en/customers/story/25353-kpmg-international-azure">Microsoft — auditoria com IA agêntica</a>
-        </p>
-      </div>
-
-      <!-- Accenture -->
-      <div class="firm-block">
-        <div class="firm-head"><h3>Accenture</h3><span class="firm-tag">Única de capital aberto · GenAI US$ 2,7 bi</span></div>
-        <p>Fez o reposicionamento <strong>mais radical em estrutura organizacional</strong> do grupo. Em setembro de 2025, fundiu cinco unidades de negócio historicamente separadas numa única estrutura, <strong>Reinvention Services</strong>, com encargo de reestruturação que chegou a US$ 923 milhões. É o desmonte de cinco décadas de arquitetura organizacional.</p>
-        <p><strong>Os números de IA mais concretos do setor</strong>, porque é a única de capital aberto: no FY2025, a receita de IA generativa e agêntica <strong>triplicou para US$ 2,7 bilhões</strong> e os <strong>bookings quase dobraram para US$ 5,9 bilhões</strong>.</p>
-        <div class="note"><span class="lbl">Ressalva de precisão</span>
-          <p>O dado amplamente noticiado como "11.000 demissões em três meses" é, na origem, uma <strong>queda líquida de headcount de ~791.000 para ~779.000</strong> entre maio e agosto de 2025. Queda líquida não é o mesmo que demissões dirigidas — há saída voluntária e contratação simultânea dentro desse número. <strong>A intenção declarada, porém, é inequívoca.</strong></p>
-        </div>
-        <p><strong>Julie Sweet</strong> foi direta: a firma está <em>"saindo em prazo comprimido de pessoas nas quais, pela nossa experiência, a requalificação não é um caminho viável para as competências de que precisamos"</em>. Ao mesmo tempo sinalizou aumentar o headcount total no ano seguinte — <strong>não é encolhimento, é substituição de composição de talento</strong>.</p>
-        <p><strong>Sinais mistos.</strong> No Q3 FY2026, receita de US$ 18,7 bilhões (+3% em moeda local, +6% em dólares), mas <strong>bookings de US$ 19,3 bi, −3% em moeda local</strong>. Por outro lado, 104 contratos trimestrais acima de US$ 100 milhões no acumulado, +13% — concentração em contratos maiores mesmo com volume pressionado.</p>
-        <div class="note flag"><span class="lbl">A causa concorrente</span>
-          <p>A Accenture Federal Services representava <strong>8% da receita global</strong> no FY2024. Em março de 2025, a GSA instruiu todas as agências federais americanas a revisar contratos com as dez maiores consultorias; Sweet confirmou impacto negativo em vendas e receita, e a ação caiu 7,3% no dia. <strong>Parte relevante da desaceleração é política de compras federais, não IA.</strong></p>
-        </div>
-        <div class="bet"><div class="hdr">Aposta central · inferência</div>
-          <dl>
-            <dt>Aposta</dt><dd>Estratégia nunca foi o gargalo — execução em escala é. E a composição de talento pode ser trocada mais rápido do que a demanda muda.</dd>
-            <dt>Renuncia a</dt><dd>Margem de curto prazo (~US$ 900 mi de encargo) e à lealdade da própria base: requalificação compulsória com desligamento de quem não se requalifica.</dd>
-            <dt>Erraria se</dt><dd>Os bookings continuarem caindo enquanto a receita de GenAI cresce — sinal de que a IA está <strong>canibalizando</strong> contrato tradicional em vez de somar. <strong>Já há sinal nessa direção.</strong></dd>
-          </dl>
-        </div>
-        <p class="srcs"><span class="lbl">Fontes</span>
-          <a href="https://www.investor.accenture.com/~/media/Files/A/accenture-v4/investors/earnings-reports/2026/accenture-3q-fy26-earnings-release.pdf">Resultados Q3 FY2026 (primária, PDF)</a> ·
-          <a href="https://newsroom.accenture.com/fact-sheet">Fact sheet (primária)</a> ·
-          <a href="https://www.ciodive.com/news/accenture-generative-ai-revenue-skills-training-data-modernization/761161/">CIO Dive — a "reinvenção" concluída</a> ·
-          <a href="https://fortune.com/2026/04/29/accenture-ceo-julie-sweet-ai-restructuring-transformation/">Fortune — Julie Sweet e a reestruturação</a> ·
-          <a href="https://www.cnbc.com/2025/03/20/accenture-is-doges-first-corporate-casualty-as-shares-dive-on-warning-contracts-will-be-cut.html">CNBC — cortes federais</a> ·
-          <a href="https://www.theregister.com/2025/03/21/accenture_warns_doges_federal_procurement/">The Register — revisão de compras federais</a>
-        </p>
-      </div>
-
-      <!-- Capgemini -->
-      <div class="firm-block">
-        <div class="firm-head"><h3>Capgemini</h3><span class="firm-tag">Comparativo de referência</span></div>
-        <p>Incluída porque completa o mapa das alianças de fronteira e é o caso mais explícito de reposicionamento de tese corporativa inteira em torno de IA agêntica. No <strong>Capital Markets Day de 27 de maio de 2026</strong>, apresentou direção estratégica e ambição financeira para 2028, ancoradas em fechar a lacuna entre as promessas da IA agêntica e valor de negócio tangível.</p>
-        <p>O CEO <strong>Aiman Ezzat</strong>: <em>"IA agêntica representa uma mudança de patamar em termos de criação de valor para corporações globais"</em>, mas <em>"implantar IA agêntica através da empresa representa um nível sem precedentes de complexidade. É uma revolução empresarial, não uma implantação de tecnologia."</em></p>
-        <div class="bet"><div class="hdr">Aposta central · inferência</div>
-          <dl>
-            <dt>Aposta</dt><dd>A complexidade de implantação agêntica em escala é <strong>irredutível</strong> — não cai com a maturação do ferramental — e por isso gera demanda estrutural, não cíclica, por integrador.</dd>
-            <dt>Renuncia a</dt><dd>Posicionamento de alto valor unitário: compete em escala e execução, não em prêmio de conselho.</dd>
-            <dt>Erraria se</dt><dd>Até 2028, a curva de custo de implantação cair como caiu a de cloud entre 2014 e 2020, transformando o integrador em commodity de baixo valor unitário.</dd>
-          </dl>
-        </div>
-        <p class="srcs"><span class="lbl">Fontes</span>
-          <a href="https://www.capgemini.com/news/press-releases/2026-capital-markets-day-capgemini-poised-to-capture-the-full-value-of-the-agentic-ai-revolution/">Capital Markets Day 2026 (primária)</a> ·
-          <a href="https://www.capgemini.com/insights/research-library/ai-agents/">Rise of agentic AI (primária)</a>
-        </p>
-        <p style="font-size:14px;color:var(--muted);margin-top:14px"><strong>Menção adicional:</strong> a IBM Consulting lançou em janeiro de 2026 o <strong>IBM Enterprise Advantage</strong>, consultoria <em>asset-based</em> para IA agêntica — mais um sinal do movimento de substituir horas por ativos reutilizáveis.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- 06 -->
-<section id="forcas">
-  <div class="wrap">
-    <div class="shead"><div class="snum">06</div><div>
-      <h2>As forças que explicam o comportamento</h2>
-      <p class="sub">O que está acontecendo em volta das nove firmas — e que define se o reposicionamento delas vai funcionar.</p>
-    </div></div>
-    <div class="body">
-
-      <h3>O suposto paradoxo é uma corrida, não um equilíbrio</h3>
-      <p>A formulação corrente no setor — <em>"a IA destrói o trabalho de entrada da consultoria e cria a demanda de saída ao mesmo tempo"</em> — é confortável e analiticamente inútil: qualquer resultado a confirma. Receita sobe, foi a criação; receita cai, foi a destruição. <strong>Uma proposição que não pode perder não informa.</strong></p>
-      <p>A versão útil é <strong>assimétrica no tempo</strong>. A <strong>destruição é estrutural e permanente</strong>: o custo marginal de pesquisar, sintetizar, modelar e produzir material foi a zero e não retorna; essa camada não volta a ser escassa. A <strong>criação é cíclica e finita</strong>: demanda por integração é onda de adoção, e ERP, Y2K, cloud e digital transformation tiveram todas o mesmo formato — pico de gasto em integração seguido de contração à medida que o ferramental amadurece e o cliente internaliza.</p>
-      <p class="pull">A pergunta não é "destrói ou cria?", é <strong>"a onda dura o suficiente para financiar a reconstrução do modelo antes de passar?"</strong> É uma corrida com prazo — e é isso que explica a pressa incomum dos movimentos de 2025–26.</p>
-      <div class="note"><span class="lbl">Sobre o estudo do MIT que todo mundo cita</span>
-        <p>O <em>GenAI Divide</em> (2025) reporta que ~95% dos pilotos corporativos de IA generativa não produzem retorno mensurável, sobre US$ 30–40 bi de gasto. É <strong>working paper não revisado por pares</strong>, com metodologia publicamente contestada e <strong>sem base de comparação</strong> — 90 a 95% de pilotos corporativos de qualquer natureza não escalam, o que torna o número pouco informativo sobre IA especificamente.</p>
-        <p>E há uma leitura que o setor evita: <strong>as consultorias estavam dentro daqueles pilotos.</strong> Só a Accenture registrou US$ 5,9 bi de bookings de GenAI. O mesmo dado que sustenta <em>"existe um gargalo que vendemos resolver"</em> sustenta <em>"quem foi contratado para resolver o gargalo não o resolveu"</em>. Usar só a primeira metade é seleção de evidência.</p>
-      </div>
-
-      <h3>O contra-argumento mais forte: os laboratórios viraram consultoria</h3>
-      <p>Em maio de 2026, em uma semana, a hipótese de desintermediação deixou de ser especulação e virou fato de mercado.</p>
-      <p><strong>11 de maio — OpenAI Deployment Company.</strong> Veículo próprio de implantação corporativa, ancorado pela TPG, com <strong>US$ 4 bilhões de aporte inicial de 19 investidores</strong> e <strong>valuation de US$ 14 bilhões</strong>. No mesmo movimento, a <strong>aquisição da Tomoro</strong> — consultoria de IA com ~150 especialistas, sediada em Londres, fundada em 2023 em aliança com a própria OpenAI, com clientes como Tesco, Virgin Atlantic, Fidelity International, NBA, Red Bull e Supercell. Modelo operacional declarado: <strong>Forward Deployed Engineers</strong> embarcados no cliente.</p>
-      <p><strong>4 de maio — a resposta da Anthropic.</strong> Com <strong>Blackstone, Hellman &amp; Friedman e Goldman Sachs</strong>, a criação de uma firma de serviços corporativos AI-native avaliada em <strong>US$ 1,5 bilhão</strong>, com apoio de Apollo, General Atlantic, Leonard Green, GIC e Sequoia. Entidade independente, com engenheiros de Applied AI da Anthropic embarcados. Alvo: <strong>empresas de médio porte</strong>.</p>
-      <ol>
-        <li><strong>Os laboratórios descobriram a margem.</strong> A tese confortável do setor era "a IA precisa de nós para chegar à empresa". Os dois maiores responderam construindo o próprio braço de implantação. O canal virou concorrente do fornecedor.</li>
-        <li><strong>A segmentação ataca os dois flancos.</strong> A OpenAI mirou private equity — onde a Bain lidera. A Anthropic mirou o mid-market — onde a Big Four tem a pior economia unitária.</li>
-        <li><strong>O modelo é engenheiro embarcado, não consultor.</strong> Um FDE não vende diagnóstico: vende sistema rodando em produção.</li>
-        <li><strong>A defesa da Bain foi comprar a ameaça</strong> — hedge, não fosso.</li>
-      </ol>
-
-      <h3>Palantir e a normalização do modelo FDE</h3>
-      <p>O modelo que ameaça a consultoria não é hipotético: já é a empresa de serviços de tecnologia que mais cresce. A <strong>Palantir</strong> reportou crescimento de <strong>93% ano a ano no Q2 2026</strong>, chegando a quase US$ 2 bilhões de receita trimestral, atribuindo o desempenho à plataforma de IA combinada com times de forward deployed engineers.</p>
-      <p class="pull">O consultor escreve relatório e recomendação; <strong>o FDE constrói o sistema e permanece até ele rodar em produção.</strong></p>
-      <p>O modelo virou padrão do setor: vagas de FDE cresceram cerca de 800% em 2025; a AWS investiu US$ 1 bilhão numa organização dedicada em junho, o Google Cloud fez movimento similar em maio, a Microsoft criou organização de deployment de IA, e OpenAI e Anthropic adotaram o modelo. <strong>Existe hoje uma proposta de valor concorrente, precificada em mercado público, que diz explicitamente "não contrate consultores".</strong></p>
-
-      <h3>O lado do cliente — quem realmente forçou a mudança de preço</h3>
-      <p>A narrativa das firmas é que elas <em>escolheram</em> migrar para preço por resultado. A evidência sugere algo menos nobre: <strong>o cliente forçou</strong>. O mecanismo é direto — o executivo que compra consultoria hoje usa IA generativa no próprio trabalho e sabe quanto tempo leva produzir uma análise. Quando recebe fatura calculada em semanas por uma entrega que sabe ser possível em horas, o proxy de valor perde credibilidade.</p>
-      <p class="pull">A pergunta que decide tudo, e que o setor não responde: <strong>se a IA cortou ~30% do custo de entrega, o preço caiu?</strong></p>
-      <p>Se não caiu, o que está havendo é <strong>captura de margem</strong> — e o preço por resultado é a firma escolhendo o terreno antes que o cliente exija a economia de volta. Se caiu, o setor está em deflação de preço e nenhum release admite. <strong>Nenhuma das nove firmas divulga preço médio por projeto ou day rate.</strong></p>
-      <p><strong>A consequência mais profunda: a mudança de preço desestabiliza a própria estrutura societária.</strong> Cobrar por resultado significa receber depois — às vezes anos — e receber menos se a meta falhar. Para uma sociedade que distribui quase todo o lucro em dinheiro anualmente, isso é problema de capital, não de comercial. Foi o que veio a público em maio de 2026 com o que a imprensa chamou de <strong>Project Acorn</strong>, da McKinsey: reforma da remuneração dos sócios que reduz o componente em dinheiro do bônus de performance e aumenta as reservas de capital da firma, para absorver a volatilidade de uma receita diferida e condicionada.</p>
-      <p class="pull">Quando uma sociedade centenária muda como paga seus próprios sócios, não está reagindo a uma tendência — está reconhecendo que o motor financeiro mudou. <strong>A IA não alterou apenas o que a McKinsey vende; alterou quando e se ela recebe.</strong></p>
-      <p style="font-size:14px;color:var(--muted)"><em>Confiança: a existência e a natureza do Project Acorn aparecem em múltiplas fontes; a vinculação numérica direta com os "25% dos honorários" vem de fontes secundárias e deve ser tratada como indicativa.</em></p>
-
-      <h3>A evidência mais limpa não vem da consultoria — vem da TI indiana</h3>
-      <p>Se a pergunta é "a IA quebra a alavancagem por pessoas?", o melhor lugar para responder <strong>não são os releases da McKinsey</strong> — é o setor onde a pirâmide existe em escala de milhões e é reportada trimestralmente.</p>
-      <p>Por trinta anos, a TI indiana rodou sobre a equação <em>receita = pessoas × horas × taxa</em>: crescer 20% significava crescer o headcount ~20%. <strong>No FY26 o sinal de multiplicação parou de funcionar.</strong> A NASSCOM aponta receita setorial de ~<strong>US$ 315 bilhões, +6,1%</strong>, com emprego direto perto de <strong>6 milhões, +2,3%</strong> — receita crescendo cerca de três vezes mais rápido que headcount. A <strong>TCS cortou 23.460 postos</strong> no FY26 com a receita subindo. E a NASSCOM descreve provedores migrando de entrega por FTE para construções por resultado e risco compartilhado, com clientes esperando <strong>repasse de produtividade</strong> no preço.</p>
-      <p><strong>Por que isso importa mais que qualquer release:</strong> é dado auditado, trimestral, de empresas de capital aberto, sem incentivo de marketing para atribuir à IA. É o mesmo mecanismo que a tese propõe — só que medido. O descolamento entre receita e headcount, que nas consultorias é asserção, na TI indiana é série histórica.</p>
-      <p><strong>A ressalva incômoda:</strong> repasse de produtividade ao cliente é exatamente o cenário de <strong>deflação de preço</strong> que as consultorias ocidentais ainda não admitem. Se o mesmo mecanismo chegar à consultoria estratégica, o preço por resultado não será captura de valor — será concessão.</p>
-
-      <h3>A pirâmide sob pressão — e a pergunta que ninguém faz</h3>
-      <p>MBB congelaram salários de entrada por <strong>três anos consecutivos</strong>: nos EUA, a compensação de primeiro ano permaneceu em US$ 135–140 mil para graduação e US$ 270–285 mil para MBA. A PwC cortou trainees em 2025 e abandonou a meta de +100 mil pessoas.</p>
-      <div class="note"><span class="lbl">Ressalva metodológica</span>
-        <p>Demissão total e congelamento de salário de entrada <strong>não são dados de mix de senioridade</strong>. A afirmação corrente de que "a pirâmide virou ampulheta" é hoje <strong>asserção sem dado publicado</strong> — nenhuma das nove firmas divulga composição de senioridade. E o dado de "~140 candidaturas por vaga no Reino Unido, contra 86 em 2022–23" é a mediana do <em>ISE Student Recruitment Survey</em> para <strong>todos os empregadores britânicos, em todos os setores</strong>: serve como contexto do mercado de trabalho júnior, não como evidência sobre a consultoria.</p>
-      </div>
-      <p><strong>A pergunta que ninguém no setor está fazendo.</strong> O analista júnior não era só mão de obra barata — era <strong>o aprendizado que produzia sócios em 12 a 15 anos</strong>. Se a base encolhe, de onde vem o julgamento sênior de 2038, que é justamente o único ativo que as firmas declaram insubstituível? <strong>A tese que as firmas defendem se autodestrói no longo prazo.</strong> O mesmo vale do lado do recruta: a MBB vende <em>exit options</em>, e elas degradam se os clientes também cortarem posições júnior.</p>
-
-      <h3>O conflito de interesse que ninguém está discutindo</h3>
-      <p>Ausente de todo o material público e provavelmente o próximo problema regulatório do setor. As mesmas firmas <strong>(i)</strong> diagnosticam a necessidade de IA do cliente, <strong>(ii)</strong> vendem a implementação, <strong>(iii)</strong> revendem a licença do modelo com margem — a PwC é literalmente revendedora da OpenAI — e <strong>(iv)</strong>, no caso das Big Four, <strong>auditam empresas que compram tudo isso</strong>.</p>
-      <p>A separação entre advisory e audit foi construída com custo regulatório alto. O setor está vendendo <strong>confiança como produto</strong> sem que ninguém tenha perguntado <strong>quem garante a independência de quem vende a confiança</strong>. Somando o precedente da Deloitte Austrália, é a vulnerabilidade estrutural mais subestimada deste dossiê.</p>
-
-      <h3>A leitura para o Brasil</h3>
-      <p>O debate chegou ao mercado brasileiro com enquadramento próprio e menos institucional. A formulação que circula entre praticantes locais: <strong>a IA tornou trivial a parte escalável da consultoria</strong> — pesquisa, benchmark, estruturação, deck — e empurrou o valor de volta para o modelo de <em>trusted advisor</em>, aquele em quem o cliente confia o suficiente para mostrar dúvida. É o inverso do movimento dos últimos vinte anos, em que a consultoria se industrializou para escalar.</p>
-      <p>Dois dados na mesma direção: a <strong>BCG</strong> trabalha com a proporção <strong>70-20-10</strong> em projetos de IA bem-sucedidos — 70% do esforço é gente e processo, 20% é dado e tecnologia, <strong>apenas 10% é o algoritmo</strong>; e a <strong>Bain</strong> mediu que 67% das empresas brasileiras tratam IA como prioridade estratégica.</p>
-      <h4>Três implicações práticas</h4>
-      <ol>
-        <li><strong>Contratar quem sabe de modelo é contratar a fatia errada.</strong> Se 90% do esforço é gente, processo e dado, o fornecedor certo é quem entende do negócio — não quem entende do algoritmo.</li>
-        <li><strong>A economia da substituição é diferente aqui.</strong> O valor de um dia de sócio no Brasil é uma ordem de grandeza menor que nos EUA, o que torna o ganho de margem por automação proporcionalmente menor — e a pressão de preço chega mais tarde e mais fraca.</li>
-        <li><strong>O nicho defensável local é regulatório e linguístico.</strong> LGPD, eSocial, regulação setorial (ANS, ANEEL), jurisprudência trabalhista e particularidades fiscais são exatamente onde um modelo genérico erra — e onde uma boutique local com IA compete de igual para igual com MBB. Quem sofre primeiro é quem vende o meio da tabela: estruturação e análise genérica.</li>
-      </ol>
-      <p style="font-size:14px;color:var(--muted)"><em>Confiança: as fontes brasileiras aqui são de opinião e imprensa de negócios, não releases corporativos. Trate como enquadramento qualitativo.</em></p>
-    </div>
-  </div>
-</section>
-
-<!-- 07 -->
-<section id="contra">
-  <div class="wrap">
-    <div class="shead"><div class="snum">07</div><div>
-      <h2>O melhor contra-argumento — e se o dossiê sobrevive a ele</h2>
-      <p class="sub">Formulado no seu ponto mais forte, não no mais fácil de derrubar.</p>
-    </div></div>
-    <div class="body">
-      <div class="note">
-        <span class="lbl">A objeção</span>
-        <p>Este dossiê descreve uma mudança de <strong>narrativa</strong> e a apresenta como mudança de <strong>modelo</strong>. A consultoria sempre vendeu a transformação da vez: reengenharia nos anos 90, e-business em 2000, offshoring em 2005, cloud em 2012, digital transformation em 2016, agora IA agêntica. Cada onda teve exatamente os mesmos quatro artefatos aqui coletados — uma plataforma interna com nome próprio, uma aliança com o fornecedor do momento, uma reorganização com nome novo, e um percentual de receita atribuído à onda. Em nenhuma delas a economia subjacente mudou: alavancagem por pessoas, cobrança por tempo, partnership, e uma pirâmide que se recompõe assim que a demanda volta — como se recompôs depois de 2002, de 2009 e de 2020.</p>
-        <p>E a evidência deste próprio documento é consistente com essa leitura: receita por cabeça não explodiu em nenhuma firma; a única de capital aberto teve bookings caindo; "receita de IA" não tem definição auditável e é parcialmente reclassificação; nenhum produto de assinatura divulgou ARR; e nenhum cliente foi documentado cancelando contrato porque a IA resolveu.</p>
-        <p><strong>Previsão falsificável da objeção:</strong> em 2029 a pirâmide existe, a base foi recontratada, o preço por resultado continua minoria dos honorários — porque cliente não gosta de dividir upside e firma não gosta de dividir downside — e o percentual de "receita de IA" terá migrado para o próximo rótulo.</p>
-      </div>
-
-      <h3>O dossiê sobrevive? Pela metade — e é honesto dizer qual</h3>
-      <p><strong>Sobrevive no branding e no produto.</strong> O reposicionamento é real, simultâneo, datado e documentado. A fusão de unidades da Accenture, o BCG X, o Reinvention Services, a migração de vocabulário de <em>advice</em> para <em>deploy</em>, <em>outcome</em> e <em>at scale</em> — isso é fato estabelecido. Essa metade da tese está provada.</p>
-      <p><strong>Não sobrevive na economia.</strong> Falta série histórica de preço por resultado, receita por consultor, mix de senioridade, ARR de produto, dado de preço do lado cliente e controle para ciclo macro. O documento não consegue distinguir <em>"a IA está mudando o modelo"</em> de <em>"o ciclo apertou e a IA é a história que se conta sobre o aperto"</em>.</p>
-      <p class="pull">Mas há uma assimetria genuína que salva a tese de ser só mais uma onda: <strong>desta vez o custo marginal do artefato central do ofício foi realmente a zero.</strong> Nas ondas anteriores, a tecnologia mudava o <em>tema</em> do projeto; nesta, ela muda o <em>insumo</em>. Reengenharia não automatizou o consultor — a IA generativa automatizou o analista.</p>
-      <p>Esse é o único argumento legítimo de "desta vez é diferente" — e ele é suficiente para levar a tese a sério, mesmo sem os dados que a provariam.</p>
-    </div>
-  </div>
-</section>
-
-<!-- 09 -->
-<section id="validacao">
-  <div class="wrap">
-    <div class="shead"><div class="snum">09</div><div>
-      <h2>O que o ciclo de validação mudou</h2>
-      <p class="sub">Um documento que não mostra onde errou não dá ao leitor como calibrar a confiança no resto.</p>
-    </div></div>
-    <div class="body">
-      <p>Este dossiê passou por dois validadores independentes: um <strong>fact-checker adversarial</strong> (30 buscas, ~70 afirmações de alto risco testadas) e um <strong>revisor analítico</strong> encarregado de atacar o raciocínio, não os fatos.</p>
-      <p><strong>~55 das ~70 afirmações se confirmaram integralmente</strong> — incluindo as três citações diretas (Schweizer, Sweet, Ezzat), todas as datas de lançamento de produto e todos os números financeiros da Big Four e da Accenture. <strong>Nenhuma URL foi inventada</strong>, o que, num dossiê construído sem acesso direto às páginas, era o risco principal.</p>
-
-      <div class="scroller"><table>
-        <caption>Correções factuais aplicadas</caption>
-        <thead><tr><th style="width:34px">#</th><th>Achado</th><th>Correção</th></tr></thead>
-        <tbody>
-          <tr><td class="num">1</td><td><strong>EY: "50.000 agentes"</strong> era erro de contexto — a cifra do FY2025 é ~1.000</td><td>Número substituído; origem real explicada</td></tr>
-          <tr><td class="num">2</td><td><strong>BCG: "25% da receita"</strong> — a fonte primária diz <em>25% de crescimento em IA</em></td><td>Ambiguidade explicitada; atribuição à Bloomberg; os ~US$ 3,6 bi marcados como cálculo derivado</td></tr>
-          <tr><td class="num">3</td><td><strong>McKinsey: "~150 + ~17.000 agentes"</strong> — sem fonte localizável</td><td><strong>Números removidos</strong>; mantida a progressão verificável 3.000 → 25.000</td></tr>
-          <tr><td class="num">4</td><td><strong>Deloitte Austrália:</strong> os A$ 440 mil eram o contrato, não o reembolso</td><td>Reembolso real (~A$ 97 mil) informado</td></tr>
-          <tr><td class="num">5</td><td><strong>Bain: "~30% da receita"</strong> é dado de dez/2024</td><td>Datado, com a defasagem de ~21 meses sinalizada</td></tr>
-          <tr><td class="num">6</td><td><strong>Vetor 5 dizia "Todas"</strong> — a BCG cresceu o headcount</td><td>Corrigido; a exceção virou parte do argumento</td></tr>
-          <tr><td class="num">7</td><td><strong>Accenture: "11.000 demissões"</strong> é queda líquida de headcount</td><td>Requalificado</td></tr>
-          <tr><td class="num">8</td><td><strong>Moedas misturadas</strong> (PwC em dólares, pares em moeda local)</td><td>Padronizado; PwC passa de +2,9% para <strong>+2,7%</strong></td></tr>
-          <tr><td class="num">9</td><td><strong>"140 candidaturas por vaga"</strong> é mediana britânica de todos os setores</td><td>Requalificado — não é evidência da consultoria</td></tr>
-          <tr><td class="num">10</td><td><strong>EY: US$ 1,4 bi</strong> é o aporte de 2023, não o esforço total</td><td>Atualizado: declara &gt;US$ 1 bi/ano</td></tr>
-          <tr><td class="num">11</td><td>Pico de headcount da McKinsey foi em <strong>2022</strong></td><td>Corrigido</td></tr>
-          <tr><td class="num">12</td><td><strong>Frontier Alliances</strong> é plural; Birshan responde por UK, Irlanda <strong>e Israel</strong></td><td>Corrigidos</td></tr>
-        </tbody>
-      </table></div>
-
-      <p>Também foram <strong>rebaixados para "estimativa não confirmada"</strong>: QuantumBlack com ~5.000 especialistas, os ~70% de horas reinvestidas da BCG (só localizado em agregador) e os &gt;15.000 profissionais da EY em projetos de IA — este removido por não ter sido localizado.</p>
-
-      <h3>O que o revisor analítico derrubou</h3>
-      <ol>
-        <li><strong>A versão anterior provava o reposicionamento e escrevia como se tivesse provado a substituição.</strong> A separação entre as duas teses e o teste de causalidade nasceram daí.</li>
-        <li><strong>Faltava grupo de controle.</strong> Ao construí-lo apareceu <strong>um erro meu que nenhum dos dois validadores apontou</strong>: a tabela original estava ordenada por crescimento e rotulada como "intensidade de IA", o que produz correlação por construção. O teste foi refeito sem ranking arbitrário, e junto vieram as causas concorrentes que faltavam.</li>
-        <li><strong>As nove "hipóteses centrais" eram quatro, e nenhuma era falsificável.</strong> Foram reescritas com aposta, renúncia e condição de derrota — e a convergência entre elas virou o achado, em vez de um constrangimento a disfarçar.</li>
-        <li><strong>A seção de limitações declarava descontos que o corpo do texto não aplicava.</strong> Ela foi movida para o início e os descontos passaram a valer onde os números aparecem.</li>
-      </ol>
-      <p>Cinco lacunas apontadas foram preenchidas com pesquisa nova: os laboratórios entrando na consultoria, o modelo FDE da Palantir, a ótica de preço do cliente e o Project Acorn, a evidência da TI indiana e o conflito de interesse.</p>
-
-      <div class="note flag"><span class="lbl">O que permanece frágil, mesmo depois da validação</span>
-        <p>As correções melhoraram a precisão, <strong>não resolveram o problema de fundo</strong>. Continua não havendo dado público de preço do lado do cliente, série histórica de precificação por resultado, mix de senioridade ou ARR de produto. <strong>A conclusão deste dossiê é tão forte quanto a evidência permite — e a evidência permite provar o reposicionamento, não a substituição.</strong></p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- 10 -->
-<section id="fontes">
-  <div class="wrap">
-    <div class="shead"><div class="snum">10</div><div>
-      <h2>Índice de fontes</h2>
-      <p class="sub">Todas verificáveis. As marcadas como primárias são releases e páginas das próprias organizações — abra-as antes de usar qualquer número em decisão de alto risco.</p>
-    </div></div>
-    <div class="body">
-      <div class="srcgrid">
-        <section><h4>Laboratórios e plataformas</h4><ul>
-          <li><a href="https://openai.com/index/frontier-alliance-partners/">OpenAI — Frontier Alliance partners</a></li>
-          <li><a href="https://openai.com/index/openai-launches-the-deployment-company/">OpenAI — Deployment Company</a></li>
-          <li><a href="https://www.anthropic.com/news/deloitte-anthropic-partnership">Anthropic — parceria com a Deloitte</a></li>
-          <li><a href="https://www.anthropic.com/news/enterprise-ai-services-company">Anthropic — firma de serviços com Blackstone, H&amp;F e Goldman</a></li>
-          <li><a href="https://www.blackstone.com/news/press/anthropic-partners-with-blackstone-hellman-friedman-and-goldman-sachs-to-launch-enterprise-ai-services-firm/">Blackstone — o mesmo anúncio</a></li>
-          <li><a href="https://am.gs.com/en-us/advisors/news/press-release/2026/anthropic-partners-with-blackstone-hf-and-goldman-sachs-ai-services">Goldman Sachs AM — parceria com a Anthropic</a></li>
-          <li><a href="https://news.microsoft.com/source/2026/06/09/kpmg-and-microsoft-scale-trusted-enterprise-ai-agents-globally-through-deployment-of-agent-365-and-copilot/">Microsoft — KPMG, Agent 365 e Copilot</a></li>
-        </ul></section>
-
-        <section><h4>Alianças e desintermediação</h4><ul>
-          <li><a href="https://www.cnbc.com/2026/02/23/open-ai-consulting-accenture-boston-capgemini-mckinsey-frontier.html">CNBC — acordos plurianuais com consultorias</a></li>
-          <li><a href="https://fortune.com/2026/02/23/openai-partners-with-mckinsey-bcg-accenture-and-capgemini-to-push-its-frontier-ai-agent-platform/">Fortune — OpenAI e a plataforma Frontier</a></li>
-          <li><a href="https://techcrunch.com/2026/02/23/openai-calls-in-the-consultants-for-its-enterprise-push">TechCrunch — OpenAI chama os consultores</a></li>
-          <li><a href="https://www.cnbc.com/2026/05/04/anthropic-goldman-blackstone-ai-venture.html">CNBC — JV de US$ 1,5 bi mirando empresas de PE</a></li>
-          <li><a href="https://fortune.com/2026/05/04/anthropic-claude-consulting-industry-joint-venture-blackstone-goldman-sachs/">Fortune — Anthropic mira a indústria de consultoria</a></li>
-          <li><a href="https://www.bloomberg.com/news/articles/2026-05-11/openai-to-buy-consulting-firm-for-private-equity-joint-venture">Bloomberg — OpenAI compra a Tomoro</a></li>
-          <li><a href="https://thenextweb.com/news/tomoro-openai-deployment-company-consulting">The Next Web — a Deployment Company de US$ 14 bi</a></li>
-          <li><a href="https://www.constellationr.com/insights/news/openai-launches-openai-deployment-company-acquires-tomoro">Constellation Research — análise</a></li>
-          <li><a href="https://www.cio.com/article/4167787/openai-anthropic-expand-services-push-signaling-new-phase-in-enterprise-ai-race.html">CIO — OpenAI e Anthropic expandem serviços</a></li>
-          <li><a href="https://venturebeat.com/ai/pwc-strikes-openai-deal-to-become-the-first-reseller-of-chatgpt-enterprise">VentureBeat — PwC revendedora do ChatGPT Enterprise</a></li>
-          <li><a href="https://venturebeat.com/ai/anthropic-and-bcg-form-new-alliance-to-deliver-enterprise-ai-to-clients">VentureBeat — Anthropic e BCG</a></li>
-        </ul></section>
-
-        <section><h4>Modelo FDE e concorrência</h4><ul>
-          <li><a href="https://www.channeldive.com/news/palantir-forward-deployed-engineers-ai-revenue-spike/827139/">Channel Dive — Palantir e os forward deployed engineers</a></li>
-          <li><a href="https://www.marktechpost.com/2026/05/20/what-is-a-forward-deployed-engineer-the-ai-role-openai-anthropic-and-google-are-hiring-in-2026/">MarkTechPost — o que é um FDE</a></li>
-          <li><a href="https://www.contextstudios.ai/blog/forward-deployed-engineers-palantir-model">Context Studios — o modelo Palantir</a></li>
-          <li><a href="https://www.theregister.com/software/2026/04/28/ai-deflation-comes-to-indias-tech-services-giants/5225686">The Register — "AI deflation" na TI indiana</a></li>
-        </ul></section>
-
-        <section><h4>Causas concorrentes</h4><ul>
-          <li><a href="https://www.fortune.com/asia/2024/08/22/pwc-faces-six-month-ban-china-auditing-evergrande">Fortune Asia — suspensão de seis meses da PwC na China</a></li>
-          <li><a href="https://finance.yahoo.com/markets/stocks/articles/hong-kong-regulators-fine-pwc-124621007.html">Hong Kong multa a PwC em US$ 166 mi</a></li>
-          <li><a href="https://www.cnbc.com/2025/03/20/accenture-is-doges-first-corporate-casualty-as-shares-dive-on-warning-contracts-will-be-cut.html">CNBC — Accenture e os cortes federais</a></li>
-          <li><a href="https://www.theregister.com/2025/03/21/accenture_warns_doges_federal_procurement/">The Register — revisão de compras federais</a></li>
-        </ul></section>
-
-        <section><h4>Pirâmide, preço e risco</h4><ul>
-          <li><a href="https://tech.slashdot.org/story/25/12/01/1241232/top-consultancies-freeze-starting-salaries-as-ai-threatens-pyramid-model">FT — congelamento de salários de entrada</a></li>
-          <li><a href="https://slashdot.org/story/25/12/16/1727251/mckinsey-plots-thousands-of-job-cuts-in-slowdown-for-consulting-industry">Bloomberg — McKinsey planeja milhares de cortes</a></li>
-          <li><a href="https://www.innovaiden.com/insights/project-acorn-consulting-partnership-reset">Innovaiden — Project Acorn e o reset da partnership</a></li>
-          <li><a href="https://www.big4news.com/p/mckinseys-project-acorn-a-canary">Big4News — Project Acorn</a></li>
-          <li><a href="https://www.forrester.com/blogs/the-future-of-ai-consulting-services-is-disruptively-bright">Forrester — o futuro dos serviços de consultoria em IA</a></li>
-          <li><a href="https://www.forbes.com/sites/jasonsnyder/2025/08/26/mit-finds-95-of-genai-pilots-fail-because-companies-avoid-friction/">Forbes — MIT e os 95% de pilotos sem retorno</a></li>
-          <li><a href="https://www.ciodive.com/news/why-enterprise-ai-pilots-fail/808751/">CIO Dive — por que os pilotos falham</a></li>
-          <li><a href="https://oecd.ai/en/incidents/2025-10-05-be45">OECD.AI — incidente Deloitte Austrália</a></li>
-        </ul></section>
-
-        <section><h4>Brasil</h4><ul>
-          <li><a href="https://braziljournal.com/opiniao-o-que-sobrou-da-consultoria-depois-da-ai/">Brazil Journal — o que sobrou da consultoria depois da AI</a></li>
-          <li><a href="https://www.spacemoney.com.br/economia/consultoria-inteligencia-artificial-o-que-sobra-para-o-consultor-humano/">SpaceMoney — o que sobra para o consultor humano</a></li>
-          <li><a href="https://www.startse.com/artigos/sera-que-a-ia-esta-matando-as-consultorias-o-que-isso-revela-sobre-o-futuro-da-lideranca/">StartSe — a IA está matando as consultorias?</a></li>
-        </ul></section>
-      </div>
-      <p style="margin-top:26px;font-size:14px;color:var(--muted)">As fontes primárias de cada firma estão listadas ao final de sua seção em <a href="#firmas">As nove firmas</a>.</p>
+    <h2>Índice completo de fontes</h2>
+    <p class="sub">Agrupadas pelo tema a que servem. As demais estão ligadas diretamente a cada insight, linha da tabela e firma nas seções acima.</p>
+    <div class="srcgrid">
+      <div class="srcbox"><h4>Laboratórios e plataformas</h4><ul>
+        <li><a href="https://openai.com/index/frontier-alliance-partners/">OpenAI, parceiras das Frontier Alliances</a></li>
+        <li><a href="https://openai.com/index/openai-launches-the-deployment-company/">OpenAI, Deployment Company</a></li>
+        <li><a href="https://www.anthropic.com/news/deloitte-anthropic-partnership">Anthropic, parceria com a Deloitte</a></li>
+        <li><a href="https://www.anthropic.com/news/enterprise-ai-services-company">Anthropic, firma de serviços corporativos</a></li>
+        <li><a href="https://www.blackstone.com/news/press/anthropic-partners-with-blackstone-hellman-friedman-and-goldman-sachs-to-launch-enterprise-ai-services-firm/">Blackstone, o mesmo anúncio</a></li>
+        <li><a href="https://am.gs.com/en-us/advisors/news/press-release/2026/anthropic-partners-with-blackstone-hf-and-goldman-sachs-ai-services">Goldman Sachs, parceria com a Anthropic</a></li>
+      </ul></div>
+      <div class="srcbox"><h4>Desintermediação e modelo de engenheiro embarcado</h4><ul>
+        <li><a href="https://www.cnbc.com/2026/02/23/open-ai-consulting-accenture-boston-capgemini-mckinsey-frontier.html">CNBC, acordos com consultorias</a></li>
+        <li><a href="https://fortune.com/2026/02/23/openai-partners-with-mckinsey-bcg-accenture-and-capgemini-to-push-its-frontier-ai-agent-platform/">Fortune, plataforma Frontier</a></li>
+        <li><a href="https://techcrunch.com/2026/02/23/openai-calls-in-the-consultants-for-its-enterprise-push">TechCrunch, OpenAI chama os consultores</a></li>
+        <li><a href="https://thenextweb.com/news/tomoro-openai-deployment-company-consulting">The Next Web, aquisição da Tomoro</a></li>
+        <li><a href="https://www.constellationr.com/insights/news/openai-launches-openai-deployment-company-acquires-tomoro">Constellation Research, análise</a></li>
+        <li><a href="https://www.cio.com/article/4167787/openai-anthropic-expand-services-push-signaling-new-phase-in-enterprise-ai-race.html">CIO, laboratórios expandem serviços</a></li>
+        <li><a href="https://www.channeldive.com/news/palantir-forward-deployed-engineers-ai-revenue-spike/827139/">Channel Dive, Palantir e engenheiros embarcados</a></li>
+        <li><a href="https://www.marktechpost.com/2026/05/20/what-is-a-forward-deployed-engineer-the-ai-role-openai-anthropic-and-google-are-hiring-in-2026/">MarkTechPost, o papel do engenheiro embarcado</a></li>
+      </ul></div>
+      <div class="srcbox"><h4>Pirâmide, preço e causas concorrentes</h4><ul>
+        <li><a href="https://tech.slashdot.org/story/25/12/01/1241232/top-consultancies-freeze-starting-salaries-as-ai-threatens-pyramid-model">Financial Times, congelamento de salários</a></li>
+        <li><a href="https://slashdot.org/story/25/12/16/1727251/mckinsey-plots-thousands-of-job-cuts-in-slowdown-for-consulting-industry">Bloomberg, cortes na McKinsey</a></li>
+        <li><a href="https://www.innovaiden.com/insights/project-acorn-consulting-partnership-reset">Financial Times via Innovaiden, Project Acorn</a></li>
+        <li><a href="https://www.big4news.com/p/mckinseys-project-acorn-a-canary">Big4News, Project Acorn</a></li>
+        <li><a href="https://www.theregister.com/software/2026/04/28/ai-deflation-comes-to-indias-tech-services-giants/5225686">The Register, deflação de IA na tecnologia indiana</a></li>
+        <li><a href="https://www.theregister.com/2025/03/21/accenture_warns_doges_federal_procurement/">The Register, revisão de compras federais</a></li>
+        <li><a href="https://finance.yahoo.com/markets/stocks/articles/hong-kong-regulators-fine-pwc-124621007.html">Multa da PwC em Hong Kong</a></li>
+        <li><a href="https://www.forrester.com/blogs/the-future-of-ai-consulting-services-is-disruptively-bright">Forrester, futuro dos serviços de consultoria em IA</a></li>
+      </ul></div>
     </div>
   </div>
 </section>
 
 <footer>
   <div class="wrap">
-    <hr class="rule">
-    <p><strong>Metodologia.</strong> Pesquisa por busca web sobre fontes públicas, com priorização de releases das próprias firmas e imprensa estabelecida. A leitura direta de páginas estava bloqueada pelo proxy de rede do ambiente: os links são reais e verificáveis, mas o conteúdo foi obtido por síntese de busca. Submetido a dois validadores independentes — checagem factual e revisão analítica adversarial — antes desta versão.</p>
-    <p style="margin-top:14px">Sete das nove firmas são sociedades privadas, com números autorreportados e não auditados por obrigação. As apostas centrais atribuídas a cada firma são <strong>inferência analítica</strong> a partir do comportamento observado, e não declarações delas — exceto onde há citação direta, sempre identificada.</p>
-    <p class="eyebrow" style="margin-top:24px">Data de corte · setembro de 2026</p>
+    <p><strong>Metodologia.</strong> Pesquisa sobre fontes públicas, com prioridade a releases das próprias firmas e imprensa estabelecida. A leitura direta de páginas estava bloqueada pelo proxy de rede do ambiente, então o conteúdo foi obtido por síntese de busca: os links são reais e verificáveis, mas não houve leitura integral das páginas. O material passou por dois validadores independentes, checagem factual e revisão analítica adversarial, que geraram doze correções aplicadas antes desta versão.</p>
+    <p style="margin-top:14px">Sete das nove firmas são sociedades privadas, com números autorreportados e sem auditoria externa obrigatória. As apostas centrais atribuídas a cada firma são inferência analítica a partir do comportamento observado, e não declarações delas, exceto onde há citação direta, sempre identificada.</p>
+    <p class="label" style="margin-top:24px">Data de corte · setembro de 2026</p>
   </div>
 </footer>
